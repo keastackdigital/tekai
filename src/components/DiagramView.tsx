@@ -9,6 +9,11 @@ interface Rect {
   h: number;
 }
 
+interface Placement {
+  x: number;
+  y: number;
+}
+
 const CHAR_WIDTH_RATIO = 0.62;
 const LABEL_PADDING = 0.6;
 
@@ -25,9 +30,11 @@ function intersects(a: Rect, b: Rect) {
 }
 
 /**
- * Places every diagram label one at a time, nudging it vertically until it clears
- * all markers and every label already placed. Markers stay put, so labels give way
- * instead of printing on top of each other. A label with nowhere to go is dropped.
+ * Places every diagram label as close to its own marker, zone or arrow as it can
+ * while staying clear of the markers and of the labels already placed. Positions
+ * are tried nearest-first — above, below, then beside — so a crowded cluster
+ * spreads its captions outwards instead of stacking them far away. A label with
+ * nowhere left to go is dropped rather than drawn over something else.
  */
 function layoutLabels(diagram: Diagram) {
   const occupied: Rect[] = diagram.markers.map((m) => {
@@ -35,31 +42,51 @@ function layoutLabels(diagram: Diagram) {
     return { x: m.x - r, y: m.y - r, w: r * 2, h: r * 2 };
   });
 
-  const place = (text: string | undefined, cx: number, preferred: number, fontSize: number) => {
+  const place = (
+    text: string | undefined,
+    anchor: { x: number; y: number },
+    up: number,
+    down: number,
+    fontSize: number,
+  ): Placement | null => {
     if (!text) return null;
-    const step = fontSize * 1.3;
-    const minBaseline = 5 + fontSize * 1.12;
-    for (let i = 0; i <= 6; i += 1) {
-      const offsets = i === 0 ? [0] : [-i * step, i * step];
-      for (const offset of offsets) {
-        const baseline = Math.min(59, Math.max(minBaseline, preferred + offset));
-        const rect = labelRect(text, cx, baseline, fontSize);
-        if (!occupied.some((o) => intersects(o, rect))) {
-          occupied.push(rect);
-          return baseline;
-        }
+    const w = text.length * fontSize * CHAR_WIDTH_RATIO + LABEL_PADDING * 2;
+    const step = fontSize * 1.35;
+    const minX = 4.5 + w / 2;
+    const maxX = 95.5 - w / 2;
+
+    const candidates: Placement[] = [];
+    for (let ring = 0; ring < 4; ring += 1) {
+      candidates.push({ x: anchor.x, y: anchor.y - up - ring * step });
+      candidates.push({ x: anchor.x, y: anchor.y + down + ring * step });
+      {
+        const side = w / 2 + 3.4 + ring * 2.4;
+        candidates.push({ x: anchor.x + side, y: anchor.y + fontSize * 0.36 });
+        candidates.push({ x: anchor.x - side, y: anchor.y + fontSize * 0.36 });
+      }
+    }
+
+    for (const candidate of candidates) {
+      const x = Math.min(maxX, Math.max(minX, candidate.x));
+      const y = Math.min(59, Math.max(5 + fontSize * 1.12, candidate.y));
+      const rect = labelRect(text, x, y, fontSize);
+      if (!occupied.some((o) => intersects(o, rect))) {
+        occupied.push(rect);
+        return { x, y };
       }
     }
     return null;
   };
 
-  const zoneBaselines = (diagram.circles ?? []).map((c) => place(c.label, c.x, c.y - c.r - 1.6, 2.6));
-
-  const markerBaselines = diagram.markers.map((m) =>
-    m.kind === 'ball' || m.kind === 'cone' ? null : place(m.label, m.x, m.y - 4, 2.4),
+  const zones = (diagram.circles ?? []).map((c) =>
+    place(c.label, { x: c.x, y: c.y }, c.r + 1.8, c.r + 2.8, 2.6),
   );
 
-  const arrowLabels = diagram.arrows.map((a) => {
+  const markers = diagram.markers.map((m) =>
+    m.kind === 'ball' || m.kind === 'cone' ? null : place(m.label, { x: m.x, y: m.y }, 4.2, 5.2, 2.4),
+  );
+
+  const arrows = diagram.arrows.map((a) => {
     if (!a.label) return null;
     const [x1, y1] = a.from;
     const [x2, y2] = a.to;
@@ -69,12 +96,15 @@ function layoutLabels(diagram: Diagram) {
     const nx = -(y2 - y1);
     const ny = x2 - x1;
     const len = Math.hypot(nx, ny) || 1;
-    const cx = mx + (nx / len) * bend;
-    const cy = my + (ny / len) * bend;
-    return { cx, baseline: place(a.label, cx, cy - 2, 2.5) };
+    const ctrlX = mx + (nx / len) * bend;
+    const ctrlY = my + (ny / len) * bend;
+    // Anchor the caption to the curve itself (t = 0.5), not the control point it never touches.
+    const ax = (x1 + 2 * ctrlX + x2) / 4;
+    const ay = (y1 + 2 * ctrlY + y2) / 4;
+    return place(a.label, { x: ax, y: ay }, 2.6, 3.2, 2.5);
   });
 
-  return { zoneBaselines, markerBaselines, arrowLabels };
+  return { zones, markers, arrows };
 }
 
 /**
@@ -142,12 +172,12 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
 
           {/* circles / zones */}
           {diagram.circles?.map((c, i) => {
-            const labelY = labels?.zoneBaselines[i];
+            const label = labels?.zones[i];
             return (
               <g key={`c-${i}`}>
                 <circle cx={c.x} cy={c.y} r={c.r} fill="rgba(200,255,60,0.06)" stroke="rgba(200,255,60,0.45)" strokeWidth="0.4" strokeDasharray="1.6 1.4" />
-                {c.label && labelY != null && (
-                  <text x={c.x} y={labelY} textAnchor="middle" fill="rgba(200,255,60,0.9)" fontSize="2.6" fontFamily="JetBrains Mono, monospace">
+                {c.label && label && (
+                  <text x={label.x} y={label.y} textAnchor="middle" fill="rgba(200,255,60,0.9)" fontSize="2.6" fontFamily="JetBrains Mono, monospace">
                     {c.label}
                   </text>
                 )}
@@ -167,7 +197,7 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
             const len = Math.hypot(nx, ny) || 1;
             const cx = mx + (nx / len) * bend;
             const cy = my + (ny / len) * bend;
-            const label = labels?.arrowLabels[i];
+            const label = labels?.arrows[i];
             return (
               <g key={`a-${i}`}>
                 <path
@@ -179,10 +209,10 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
                   strokeDasharray={a.dashed ? '2 1.6' : undefined}
                   markerEnd={a.dashed ? 'url(#arrowhead-muted)' : 'url(#arrowhead)'}
                 />
-                {a.label && label && label.baseline != null && (
+                {a.label && label && (
                   <text
-                    x={label.cx}
-                    y={label.baseline}
+                    x={label.x}
+                    y={label.y}
                     textAnchor="middle"
                     fill={a.dashed ? 'rgba(255,255,255,0.5)' : 'rgba(200,255,60,0.95)'}
                     fontSize="2.5"
@@ -216,7 +246,7 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
             const isRun = m.kind === 'run';
             const fill = isRun ? 'rgba(255,255,255,0.12)' : isOpponent ? '#2a3138' : '#c8ff3c';
             const stroke = isRun ? 'rgba(255,255,255,0.55)' : isOpponent ? 'rgba(255,255,255,0.35)' : '#0a0c05';
-            const labelY = labels?.markerBaselines[i];
+            const label = labels?.markers[i];
             return (
               <g key={`m-${i}`}>
                 <circle cx={m.x} cy={m.y} r="2.9" fill={fill} stroke={stroke} strokeWidth="0.45" strokeDasharray={isRun ? '1 1.2' : undefined} />
@@ -231,8 +261,8 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
                 >
                   {isOpponent ? 'D' : isRun ? 'R' : 'A'}
                 </text>
-                {m.label && labelY != null && (
-                  <text x={m.x} y={labelY} textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="2.4" fontFamily="Inter, sans-serif">
+                {m.label && label && (
+                  <text x={label.x} y={label.y} textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="2.4" fontFamily="Inter, sans-serif">
                     {m.label}
                   </text>
                 )}
