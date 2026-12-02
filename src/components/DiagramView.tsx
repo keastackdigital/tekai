@@ -16,6 +16,12 @@ interface Placement {
 
 const CHAR_WIDTH_RATIO = 0.62;
 const LABEL_PADDING = 0.6;
+/** Captions are drawn only this close (in diagram units) to what they name; further ones are dropped. */
+const MAX_ARROW_GAP = 4.2;
+const MAX_MARKER_GAP = 5.4;
+/** Directions sampled around an anchor, nearest-first in preference order. */
+const DIRECTIONS = [-90, 90, 0, 180, -45, -135, 45, 135, -68, 68, -22, 22, -112, 112, -158, 158];
+const SEARCH_STEP = 0.5;
 
 function labelRect(text: string, cx: number, baseline: number, fontSize: number): Rect {
   // Deliberately generous: rendered glyph widths differ from this estimate, so
@@ -29,14 +35,22 @@ function intersects(a: Rect, b: Rect) {
   return !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
 }
 
+/** Distance from a point to the edge of a rectangle (0 when the point is inside it). */
+function gapTo(rect: Rect, point: { x: number; y: number }) {
+  const dx = rect.x > point.x ? rect.x - point.x : point.x > rect.x + rect.w ? point.x - (rect.x + rect.w) : 0;
+  const dy = rect.y > point.y ? rect.y - point.y : point.y > rect.y + rect.h ? point.y - (rect.y + rect.h) : 0;
+  return Math.hypot(dx, dy);
+}
+
 /**
  * Places every diagram label as close to its own marker, zone or arrow as it can
  * while staying clear of the markers and of the labels already placed. Positions
- * are tried nearest-first — above, below, then beside — so a crowded cluster
- * spreads its captions outwards instead of stacking them far away. A label with
- * nowhere left to go is dropped rather than drawn over something else.
+ * are tried nearest-first — above, below, then beside — in fine rows, so a
+ * crowded cluster uses the nearest free slot rather than being pushed away. A
+ * label that cannot stay close to what it names is dropped rather than drawn far
+ * from it or over something else.
  */
-function layoutLabels(diagram: Diagram) {
+export function layoutLabels(diagram: Diagram) {
   const occupied: Rect[] = diagram.markers.map((m) => {
     const r = m.kind === 'ball' ? 1.6 : m.kind === 'cone' ? 1.5 : 2.9;
     return { x: m.x - r, y: m.y - r, w: r * 2, h: r * 2 };
@@ -45,45 +59,46 @@ function layoutLabels(diagram: Diagram) {
   const place = (
     text: string | undefined,
     anchor: { x: number; y: number },
-    up: number,
-    down: number,
     fontSize: number,
+    maxGap: number,
+    minRadius = 0,
   ): Placement | null => {
     if (!text) return null;
     const w = text.length * fontSize * CHAR_WIDTH_RATIO + LABEL_PADDING * 2;
-    const step = fontSize * 1.35;
+    const h = fontSize * 1.12 + LABEL_PADDING;
     const minX = 4.5 + w / 2;
     const maxX = 95.5 - w / 2;
+    const minY = 5 + h / 2;
+    const maxY = 59 - h / 2;
 
-    const candidates: Placement[] = [];
-    for (let ring = 0; ring < 4; ring += 1) {
-      candidates.push({ x: anchor.x, y: anchor.y - up - ring * step });
-      candidates.push({ x: anchor.x, y: anchor.y + down + ring * step });
-      {
-        const side = w / 2 + 3.4 + ring * 2.4;
-        candidates.push({ x: anchor.x + side, y: anchor.y + fontSize * 0.36 });
-        candidates.push({ x: anchor.x - side, y: anchor.y + fontSize * 0.36 });
-      }
-    }
-
-    for (const candidate of candidates) {
-      const x = Math.min(maxX, Math.max(minX, candidate.x));
-      const y = Math.min(59, Math.max(5 + fontSize * 1.12, candidate.y));
-      const rect = labelRect(text, x, y, fontSize);
-      if (!occupied.some((o) => intersects(o, rect))) {
+    // Walk outwards in half-unit rings, trying the preferred directions on each
+    // ring, so a caption always takes the nearest free slot to its own shape.
+    for (let r = minRadius; r <= maxGap + 1e-6; r += SEARCH_STEP) {
+      for (const deg of DIRECTIONS) {
+        const rad = (deg * Math.PI) / 180;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+        const support = Math.abs(cos) * (w / 2) + Math.abs(sin) * (h / 2);
+        const cx = Math.min(maxX, Math.max(minX, anchor.x + cos * (r + support)));
+        const cy = Math.min(maxY, Math.max(minY, anchor.y + sin * (r + support)));
+        const baseline = cy + fontSize * 0.26;
+        const rect = labelRect(text, cx, baseline, fontSize);
+        // A slot that only fits by being clamped far away is worse than no caption.
+        if (gapTo(rect, anchor) > maxGap) continue;
+        if (occupied.some((o) => intersects(o, rect))) continue;
         occupied.push(rect);
-        return { x, y };
+        return { x: cx, y: baseline };
       }
     }
     return null;
   };
 
   const zones = (diagram.circles ?? []).map((c) =>
-    place(c.label, { x: c.x, y: c.y }, c.r + 1.8, c.r + 2.8, 2.6),
+    place(c.label, { x: c.x, y: c.y }, 2.6, c.r + 4.4, c.r + 0.6),
   );
 
   const markers = diagram.markers.map((m) =>
-    m.kind === 'ball' || m.kind === 'cone' ? null : place(m.label, { x: m.x, y: m.y }, 4.2, 5.2, 2.4),
+    m.kind === 'ball' || m.kind === 'cone' ? null : place(m.label, { x: m.x, y: m.y }, 2.4, MAX_MARKER_GAP),
   );
 
   const arrows = diagram.arrows.map((a) => {
@@ -101,7 +116,7 @@ function layoutLabels(diagram: Diagram) {
     // Anchor the caption to the curve itself (t = 0.5), not the control point it never touches.
     const ax = (x1 + 2 * ctrlX + x2) / 4;
     const ay = (y1 + 2 * ctrlY + y2) / 4;
-    return place(a.label, { x: ax, y: ay }, 2.6, 3.2, 2.5);
+    return place(a.label, { x: ax, y: ay }, 2.5, MAX_ARROW_GAP);
   });
 
   return { zones, markers, arrows };
