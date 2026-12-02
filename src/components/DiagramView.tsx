@@ -1,6 +1,81 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Diagram } from '../types';
 import { InfoIcon } from './Icons';
+
+interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const CHAR_WIDTH_RATIO = 0.62;
+const LABEL_PADDING = 0.6;
+
+function labelRect(text: string, cx: number, baseline: number, fontSize: number): Rect {
+  // Deliberately generous: rendered glyph widths differ from this estimate, so
+  // over-reserve slightly and labels stay clear of each other on screen.
+  const w = text.length * fontSize * CHAR_WIDTH_RATIO + LABEL_PADDING * 2;
+  const h = fontSize * 1.12 + LABEL_PADDING;
+  return { x: cx - w / 2, y: baseline - fontSize * 0.82 - LABEL_PADDING / 2, w, h };
+}
+
+function intersects(a: Rect, b: Rect) {
+  return !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
+}
+
+/**
+ * Places every diagram label one at a time, nudging it vertically until it clears
+ * all markers and every label already placed. Markers stay put, so labels give way
+ * instead of printing on top of each other. A label with nowhere to go is dropped.
+ */
+function layoutLabels(diagram: Diagram) {
+  const occupied: Rect[] = diagram.markers.map((m) => {
+    const r = m.kind === 'ball' ? 1.6 : m.kind === 'cone' ? 1.5 : 2.9;
+    return { x: m.x - r, y: m.y - r, w: r * 2, h: r * 2 };
+  });
+
+  const place = (text: string | undefined, cx: number, preferred: number, fontSize: number) => {
+    if (!text) return null;
+    const step = fontSize * 1.3;
+    const minBaseline = 5 + fontSize * 1.12;
+    for (let i = 0; i <= 6; i += 1) {
+      const offsets = i === 0 ? [0] : [-i * step, i * step];
+      for (const offset of offsets) {
+        const baseline = Math.min(59, Math.max(minBaseline, preferred + offset));
+        const rect = labelRect(text, cx, baseline, fontSize);
+        if (!occupied.some((o) => intersects(o, rect))) {
+          occupied.push(rect);
+          return baseline;
+        }
+      }
+    }
+    return null;
+  };
+
+  const zoneBaselines = (diagram.circles ?? []).map((c) => place(c.label, c.x, c.y - c.r - 1.6, 2.6));
+
+  const markerBaselines = diagram.markers.map((m) =>
+    m.kind === 'ball' || m.kind === 'cone' ? null : place(m.label, m.x, m.y - 4, 2.4),
+  );
+
+  const arrowLabels = diagram.arrows.map((a) => {
+    if (!a.label) return null;
+    const [x1, y1] = a.from;
+    const [x2, y2] = a.to;
+    const bend = a.curve ?? 0;
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const nx = -(y2 - y1);
+    const ny = x2 - x1;
+    const len = Math.hypot(nx, ny) || 1;
+    const cx = mx + (nx / len) * bend;
+    const cy = my + (ny / len) * bend;
+    return { cx, baseline: place(a.label, cx, cy - 2, 2.5) };
+  });
+
+  return { zoneBaselines, markerBaselines, arrowLabels };
+}
 
 /**
  * Renders a generated tactical illustration from structured diagram data.
@@ -8,8 +83,10 @@ import { InfoIcon } from './Icons';
  */
 export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: string }) {
   const [index, setIndex] = useState(0);
-  if (!diagrams.length) return null;
-  const diagram = diagrams[Math.min(index, diagrams.length - 1)];
+  const diagram: Diagram | undefined = diagrams[Math.min(index, diagrams.length - 1)];
+  const labels = useMemo(() => (diagram ? layoutLabels(diagram) : null), [diagram]);
+
+  if (!diagram) return null;
 
   return (
     <div className="diagram-panel">
@@ -64,16 +141,19 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
           )}
 
           {/* circles / zones */}
-          {diagram.circles?.map((c, i) => (
-            <g key={`c-${i}`}>
-              <circle cx={c.x} cy={c.y} r={c.r} fill="rgba(200,255,60,0.06)" stroke="rgba(200,255,60,0.45)" strokeWidth="0.4" strokeDasharray="1.6 1.4" />
-              {c.label && (
-                <text x={c.x} y={c.y - c.r - 1.6} textAnchor="middle" fill="rgba(200,255,60,0.9)" fontSize="2.6" fontFamily="JetBrains Mono, monospace">
-                  {c.label}
-                </text>
-              )}
-            </g>
-          ))}
+          {diagram.circles?.map((c, i) => {
+            const labelY = labels?.zoneBaselines[i];
+            return (
+              <g key={`c-${i}`}>
+                <circle cx={c.x} cy={c.y} r={c.r} fill="rgba(200,255,60,0.06)" stroke="rgba(200,255,60,0.45)" strokeWidth="0.4" strokeDasharray="1.6 1.4" />
+                {c.label && labelY != null && (
+                  <text x={c.x} y={labelY} textAnchor="middle" fill="rgba(200,255,60,0.9)" fontSize="2.6" fontFamily="JetBrains Mono, monospace">
+                    {c.label}
+                  </text>
+                )}
+              </g>
+            );
+          })}
 
           {/* arrows */}
           {diagram.arrows.map((a, i) => {
@@ -87,6 +167,7 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
             const len = Math.hypot(nx, ny) || 1;
             const cx = mx + (nx / len) * bend;
             const cy = my + (ny / len) * bend;
+            const label = labels?.arrowLabels[i];
             return (
               <g key={`a-${i}`}>
                 <path
@@ -98,10 +179,10 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
                   strokeDasharray={a.dashed ? '2 1.6' : undefined}
                   markerEnd={a.dashed ? 'url(#arrowhead-muted)' : 'url(#arrowhead)'}
                 />
-                {a.label && (
+                {a.label && label && label.baseline != null && (
                   <text
-                    x={cx}
-                    y={cy - 2}
+                    x={label.cx}
+                    y={label.baseline}
                     textAnchor="middle"
                     fill={a.dashed ? 'rgba(255,255,255,0.5)' : 'rgba(200,255,60,0.95)'}
                     fontSize="2.5"
@@ -135,6 +216,7 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
             const isRun = m.kind === 'run';
             const fill = isRun ? 'rgba(255,255,255,0.12)' : isOpponent ? '#2a3138' : '#c8ff3c';
             const stroke = isRun ? 'rgba(255,255,255,0.55)' : isOpponent ? 'rgba(255,255,255,0.35)' : '#0a0c05';
+            const labelY = labels?.markerBaselines[i];
             return (
               <g key={`m-${i}`}>
                 <circle cx={m.x} cy={m.y} r="2.9" fill={fill} stroke={stroke} strokeWidth="0.45" strokeDasharray={isRun ? '1 1.2' : undefined} />
@@ -149,8 +231,8 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
                 >
                   {isOpponent ? 'D' : isRun ? 'R' : 'A'}
                 </text>
-                {m.label && (
-                  <text x={m.x} y={m.y - 4} textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="2.4" fontFamily="Inter, sans-serif">
+                {m.label && labelY != null && (
+                  <text x={m.x} y={labelY} textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="2.4" fontFamily="Inter, sans-serif">
                     {m.label}
                   </text>
                 )}

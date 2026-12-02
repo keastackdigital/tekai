@@ -27,7 +27,14 @@ export function CategoryPage() {
     );
   }
 
-  const lessons = allLessons.filter((l) => l.category === category.id);
+  // A seeded analysis is a copy of a catalogue lesson, so collapse repeats by title.
+  const seenTitles = new Set<string>();
+  const lessons = allLessons.filter((l) => l.category === category.id).filter((l) => {
+    const key = l.title.trim().toLowerCase();
+    if (seenTitles.has(key)) return false;
+    seenTitles.add(key);
+    return true;
+  });
 
   return (
     <main className="page">
