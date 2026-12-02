@@ -1,0 +1,23 @@
+# dependencies
+node_modules
+
+# build output
+dist
+dist-ssr
+
+# local logs and caches
+*.log
+dev.log
+.DS_Store
+*.local
+
+# TypeScript
+tsconfig.tsbuildinfo
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# chat attachments and screenshots
+files/
