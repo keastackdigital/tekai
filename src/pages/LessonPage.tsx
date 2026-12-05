@@ -204,6 +204,7 @@ export function LessonPage() {
                 <button
                   className={`icon-btn${favourite ? ' is-on' : ''}`}
                   onClick={() => toggleFavourite(lesson.id)}
+                  aria-pressed={favourite}
                   aria-label={favourite ? 'Remove favourite' : 'Add favourite'}
                 >
                   {favourite ? <HeartIcon size={16} /> : <HeartIcon size={16} style={{ opacity: 0.5 }} />}

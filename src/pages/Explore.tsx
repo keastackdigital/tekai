@@ -73,13 +73,18 @@ export function Explore() {
           )}
         </div>
         <div className="catalogue-bar" role="group" aria-label="Filter lessons by category">
-          <button className={`chip${filter === 'all' ? ' active' : ''}`} onClick={() => setFilter('all')}>
+          <button
+            className={`chip${filter === 'all' ? ' active' : ''}`}
+            aria-pressed={filter === 'all'}
+            onClick={() => setFilter('all')}
+          >
             All lessons <span className="chip-count">{catalogue.length}</span>
           </button>
           {categories.map((category) => (
             <button
               key={category.id}
               className={`chip${filter === category.id ? ' active' : ''}`}
+              aria-pressed={filter === category.id}
               onClick={() => setFilter(category.id)}
             >
               {category.short} <span className="chip-count">{category.lessonCount}</span>

@@ -100,7 +100,11 @@ export function Library() {
               </option>
             ))}
           </select>
-          <button className={`chip${favouritesOnly ? ' active' : ''}`} onClick={() => setFavouritesOnly((v) => !v)}>
+          <button
+            className={`chip${favouritesOnly ? ' active' : ''}`}
+            aria-pressed={favouritesOnly}
+            onClick={() => setFavouritesOnly((v) => !v)}
+          >
             <HeartIcon size={12} /> Favourites
           </button>
           <div className="filter-divider" />
@@ -109,10 +113,20 @@ export function Library() {
             <option value="name">A–Z</option>
           </select>
           <div className="view-toggle">
-            <button className={view === 'grid' ? 'active' : ''} onClick={() => setView('grid')} aria-label="Grid view">
+            <button
+              className={view === 'grid' ? 'active' : ''}
+              aria-pressed={view === 'grid'}
+              onClick={() => setView('grid')}
+              aria-label="Grid view"
+            >
               <GridIcon size={15} />
             </button>
-            <button className={view === 'list' ? 'active' : ''} onClick={() => setView('list')} aria-label="List view">
+            <button
+              className={view === 'list' ? 'active' : ''}
+              aria-pressed={view === 'list'}
+              onClick={() => setView('list')}
+              aria-label="List view"
+            >
               <ListIcon size={15} />
             </button>
           </div>

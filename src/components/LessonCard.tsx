@@ -24,6 +24,7 @@ export function LessonCard({ lesson, entry, onRemove }: Props) {
         <div className="card-actions">
           <button
             className={`icon-btn${favourite ? ' is-on' : ''}`}
+            aria-pressed={favourite}
             aria-label={favourite ? 'Remove from favourites' : 'Add to favourites'}
             onClick={() => (saved ? toggleFavourite(lesson.id) : saveLesson(lesson.id))}
             title={favourite ? 'Favourite' : 'Add to favourites'}
