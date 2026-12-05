@@ -308,10 +308,7 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
 
       <div className="disclaimer">
         <InfoIcon size={13} style={{ flex: 'none', marginTop: 2 }} />
-        <span>
-          Generated illustration based on this lesson’s coaching points. It is not a frame captured from the source
-          video, and this demo does not analyse real footage.
-        </span>
+        <span>Generated illustration, not footage from the source video.</span>
       </div>
     </div>
   );

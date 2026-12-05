@@ -148,24 +148,10 @@ export function Analyze() {
     return (
       <main className="page">
         <div className="processing">
-          <span className="eyebrow accent-text">Analysis in progress</span>
-          <h1 className="h2" style={{ marginTop: 8 }}>
-            Breaking your video into a lesson.
-          </h1>
+          <h1 className="h2">Breaking your video into a lesson.</h1>
           <p className="lede" style={{ marginTop: 8 }}>
             {mode === 'upload' ? file?.name : url}
           </p>
-
-          <div className="scan-visual">
-            <img src="/img/hero.jpg" alt="" />
-            <span className="scan-line" />
-            <span className="scan-tag" style={{ top: 14, left: 16 }}>
-              FRAME EXTRACTION
-            </span>
-            <span className="scan-tag" style={{ bottom: 16, right: 16 }}>
-              {description ? 'READING YOUR GOAL' : 'READING POSE + BALL PATH'}
-            </span>
-          </div>
 
           <div className="pipeline">
             {analysisStages.map((stage, i) => {
@@ -239,10 +225,7 @@ export function Analyze() {
     <main className="page">
       <div className="page-head">
         <div>
-          <span className="eyebrow">Video analysis</span>
-          <h1 className="h1" style={{ marginTop: 8 }}>
-            Analyse a football video
-          </h1>
+          <h1 className="h1">Analyse a football video</h1>
           <p className="lede" style={{ marginTop: 8 }}>
             Share a tutorial, a match clip or your own footage. TekAI turns it into a step-by-step lesson you can
             practise.
@@ -416,7 +399,9 @@ export function Analyze() {
 
         <aside className="stack">
           <div className="card">
-            <span className="mono muted">How it works</span>
+            <h2 className="h3" style={{ fontSize: 15 }}>
+              How it works
+            </h2>
             <div className="stack" style={{ marginTop: 14, gap: 16 }}>
               {[
                 ['01', 'Share a clip', 'A link from TikTok, Instagram or YouTube, or a file from your device.'],
@@ -439,7 +424,9 @@ export function Analyze() {
           </div>
 
           <div className="card">
-            <span className="mono muted">Good source material</span>
+            <h2 className="h3" style={{ fontSize: 15 }}>
+              Good source material
+            </h2>
             <ul className="stack" style={{ marginTop: 12, gap: 8 }}>
               {[
                 'One technique per clip — not a compilation',
@@ -455,13 +442,6 @@ export function Analyze() {
             </ul>
           </div>
 
-          <div className="card" style={{ background: 'var(--surface-2)' }}>
-            <span className="mono accent-text">Architecture</span>
-            <p className="tiny muted" style={{ marginTop: 8, lineHeight: 1.6 }}>
-              Analysis runs through a provider interface. Swapping the demonstration engine for a real video model
-              only requires implementing one function — the UI, storage and lesson page stay unchanged.
-            </p>
-          </div>
         </aside>
       </div>
     </main>

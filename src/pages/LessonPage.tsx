@@ -59,7 +59,6 @@ export function LessonPage() {
       </Link>
 
       <section className="lesson-hero">
-        <img className="hero-img" src={lesson.cover ?? category?.cover} alt="" />
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
           <span className="badge badge-accent">{category?.name}</span>
           <span className={`badge badge-${lesson.difficulty.toLowerCase()}`}>{lesson.difficulty}</span>
@@ -102,9 +101,7 @@ export function LessonPage() {
         <div className="demo-note" style={{ marginTop: 16 }}>
           <InfoIcon size={15} />
           <span>
-            <strong>Demonstration content.</strong> This lesson was produced by the demo engine from a coaching
-            template. No real footage was downloaded or analysed, and the diagrams are generated illustrations rather
-            than frames from the source clip.
+            <strong>Demo lesson.</strong> Written from a coaching template, not analysed from footage.
           </span>
         </div>
       )}
@@ -114,7 +111,7 @@ export function LessonPage() {
           <section className="card">
             <div className="row-between" style={{ marginBottom: 4 }}>
               <h2 className="h3">Written breakdown</h2>
-              <span className="mono muted">{lesson.steps.length} steps</span>
+              <span className="tiny muted">{lesson.steps.length} steps</span>
             </div>
             <div className="step-list">
               {lesson.steps.map((step, i) => (
@@ -137,7 +134,7 @@ export function LessonPage() {
           <section>
             <div className="section-head">
               <h2 className="h3">Visual breakdown</h2>
-              <span className="mono muted">Generated</span>
+              <span className="tiny muted">Generated</span>
             </div>
             <DiagramView diagrams={lesson.diagrams} title={lesson.title} />
           </section>
@@ -150,19 +147,19 @@ export function LessonPage() {
               <div className="technique-grid">
                 {lesson.technique.feet && (
                   <div className="technique-item">
-                    <span className="mono">Foot placement</span>
+                    <span className="field-label">Foot placement</span>
                     <p>{lesson.technique.feet}</p>
                   </div>
                 )}
                 {lesson.technique.body && (
                   <div className="technique-item">
-                    <span className="mono">Body position</span>
+                    <span className="field-label">Body position</span>
                     <p>{lesson.technique.body}</p>
                   </div>
                 )}
                 {lesson.technique.timing && (
                   <div className="technique-item">
-                    <span className="mono">Timing</span>
+                    <span className="field-label">Timing</span>
                     <p>{lesson.technique.timing}</p>
                   </div>
                 )}
@@ -171,9 +168,6 @@ export function LessonPage() {
           )}
 
           <section className="card">
-            <div className="row" style={{ gap: 8, marginBottom: 10 }}>
-              <span className="badge badge-accent">In the match</span>
-            </div>
             <h2 className="h3" style={{ marginBottom: 8 }}>
               How to apply it
             </h2>
@@ -181,7 +175,7 @@ export function LessonPage() {
           </section>
 
           {lesson.keyPoints.length > 0 && (
-            <section className="card" style={{ background: 'linear-gradient(150deg, var(--accent-soft), var(--surface) 55%)' }}>
+            <section className="card">
               <div className="row" style={{ gap: 8, marginBottom: 12 }}>
                 <ZapIcon size={15} style={{ color: 'var(--accent)' }} />
                 <h2 className="h3" style={{ fontSize: 15 }}>
@@ -203,7 +197,9 @@ export function LessonPage() {
         <aside className="side-panel">
           <div className="card">
             <div className="row-between">
-              <span className="mono muted">Lesson info</span>
+              <h2 className="h3" style={{ fontSize: 15 }}>
+                Lesson info
+              </h2>
               {saved ? (
                 <button
                   className={`icon-btn${favourite ? ' is-on' : ''}`}
@@ -288,19 +284,21 @@ export function LessonPage() {
           </div>
 
           <div className="card">
-            <span className="mono accent-text">Beginner advice</span>
+            <span className="field-label">Beginner advice</span>
             <p className="tiny" style={{ marginTop: 8, color: 'var(--text-soft)', lineHeight: 1.7 }}>
               {lesson.coaching.beginner}
             </p>
             <div className="divider" style={{ margin: '16px 0' }} />
-            <span className="mono accent-text">Advanced advice</span>
+            <span className="field-label">Advanced advice</span>
             <p className="tiny" style={{ marginTop: 8, color: 'var(--text-soft)', lineHeight: 1.7 }}>
               {lesson.coaching.advanced}
             </p>
           </div>
 
           <div className="card">
-            <span className="mono muted">Practice plan</span>
+            <h2 className="h3" style={{ fontSize: 15 }}>
+              Practice plan
+            </h2>
             <ul className="stack" style={{ marginTop: 12, gap: 10 }}>
               {lesson.coaching.drills.map((d, i) => (
                 <li key={d} className="row" style={{ alignItems: 'flex-start', gap: 10, fontSize: 13, color: 'var(--text-soft)' }}>

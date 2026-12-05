@@ -39,10 +39,7 @@ export function Profile() {
     <main className="page">
       <div className="page-head">
         <div>
-          <span className="eyebrow">Account</span>
-          <h1 className="h1" style={{ marginTop: 8 }}>
-            Profile & settings
-          </h1>
+          <h1 className="h1">Profile & settings</h1>
           <p className="lede" style={{ marginTop: 8 }}>
             Your player profile shapes how TekAI frames lessons. Everything here is stored in this browser.
           </p>
@@ -65,7 +62,7 @@ export function Profile() {
           </div>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <span className="mono muted">Member since</span>
+          <span className="tiny muted">Member since</span>
           <p style={{ fontWeight: 600, marginTop: 4 }}>{formatShortDate(new Date().toISOString())}</p>
           <p className="tiny muted">Demo workspace</p>
         </div>
@@ -256,7 +253,9 @@ export function Profile() {
 
         <aside className="side-panel">
           <div className="card">
-            <span className="mono muted">Learning activity</span>
+            <h2 className="h3" style={{ fontSize: 15 }}>
+              Learning activity
+            </h2>
             <div className="kv" style={{ marginTop: 8 }}>
               <span>Lessons saved</span>
               <span>{savedEntries.length}</span>
@@ -274,7 +273,7 @@ export function Profile() {
               <span>{topCategory?.name}</span>
             </div>
             <div style={{ marginTop: 14 }}>
-              <span className="mono muted">This week</span>
+              <span className="field-label">This week</span>
               <div className="chip-row" style={{ marginTop: 8 }}>
                 {weekdays.map((d, i) => {
                   const active = (new Date().getDay() + 6) % 7 >= i;
@@ -298,7 +297,9 @@ export function Profile() {
           <div className="card">
             <div className="row" style={{ gap: 8, marginBottom: 8 }}>
               <ZapIcon size={15} style={{ color: 'var(--accent)' }} />
-              <span className="mono accent-text">AI connection</span>
+              <h2 className="h3" style={{ fontSize: 15 }}>
+                AI connection
+              </h2>
             </div>
             <p className="tiny" style={{ color: 'var(--text-soft)', lineHeight: 1.65 }}>
               The demonstration engine is active: lessons come from reviewed coaching templates. To connect a real
@@ -311,7 +312,9 @@ export function Profile() {
           </div>
 
           <div className="card">
-            <span className="mono muted">Data</span>
+            <h2 className="h3" style={{ fontSize: 15 }}>
+              Data
+            </h2>
             <p className="tiny muted" style={{ marginTop: 8, lineHeight: 1.6 }}>
               Your profile, saved lessons and analyses live in this browser&apos;s local storage. Clearing it resets
               the sample workspace.

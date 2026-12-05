@@ -72,7 +72,7 @@ export function AppShell() {
         <div className="sidebar-spacer" />
 
         <div className="sidebar-card">
-          <span className="mono">Demo workspace</span>
+          <span className="field-label">Demo workspace</span>
           <p>Lessons come from the demonstration engine and are coaching templates, not analyses of real footage.</p>
         </div>
 

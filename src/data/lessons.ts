@@ -1927,4 +1927,351 @@ export const sampleLessons: Lesson[] = [
       ],
     },
   },
+  {
+    id: 'sample-body-feint',
+    title: 'The Body Feint',
+    summary:
+      'Sell a direction with your body and go the other way without touching the ball. A feint costs nothing: no touch means no extra step, so you keep the pace you arrived with.',
+    category: 'dribbling',
+    difficulty: 'Beginner',
+    practiceTime: '10–15 min',
+    sourceType: 'youtube',
+    sourceLabel: 'Demo tutorial · 0:27',
+    createdAt: '2026-11-22T16:20:00.000Z',
+    isDemo: true,
+    cover: '/img/dribbling.jpg',
+    keyPoints: [
+      'Drop the shoulder and dip the knee, not just the head',
+      'Keep the ball on the same line through the feint',
+      'Explode on the first step after the defender leans',
+    ],
+    steps: [
+      {
+        title: 'Carry the ball under control',
+        body:
+          'Arrive with the ball close enough to touch with either foot. A feint only works if the defender believes you can actually go either way — if the ball is on one side, he knows which way you can move.',
+        cue: 'Ball central, both feet available.',
+      },
+      {
+        title: 'Dip the shoulder and knee',
+        body:
+          'Drop the shoulder on the side you are pretending to go and bend the knee over that foot. The defender reads the knee, not the head — a head fake alone fools nobody.',
+        cue: 'Knee over the ball, shoulder down.',
+      },
+      {
+        title: 'Hold the ball still for a beat',
+        body:
+          'Do not touch the ball during the feint. The half-second where the ball sits still is what makes the defender commit; a touch tells him the ball is moving and where.',
+        cue: 'No touch through the feint.',
+      },
+      {
+        title: 'Go the other way as he leans',
+        body:
+          'The moment his weight shifts, push off the planted foot and take the ball the other way with your first touch. The feint has given you half a step; the push-off is what turns it into separation.',
+        cue: 'Go on his lean.',
+      },
+      {
+        title: 'Re-screen the ball',
+        body:
+          'Get your body between the ball and the defender once you are past him, then look up. A feint that ends with the ball still exposed invites a second challenge.',
+        cue: 'Body first, then look up.',
+      },
+    ],
+    technique: {
+      feet:
+        'No contact during the feint. The foot you are selling with stays beside the ball, toes pointing the way you are pretending to go, so the defender sees a foot ready to push.',
+      body:
+        'Dip from the knees, not the waist. A big shoulder drop with straight legs looks like a stumble; a small drop with bent knees looks like the first step of a real move.',
+      timing:
+        'Feint when the defender is close enough to see your body — around two metres. From further away he cannot read it, and from closer he can just tackle through it.',
+    },
+    matchApplication:
+      'Use it in the final third when a defender is closing you down and you want to keep the ball on the ground. It is the cheapest way past a defender who is already moving towards you, and the easiest move to combine with a pass or a shot.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Approach with the ball central so you can genuinely go either way.',
+        markers: [
+          { x: 38, y: 32, kind: 'player', label: 'You' },
+          { x: 48, y: 31, kind: 'opponent', label: 'Defender' },
+          { x: 41, y: 33, kind: 'ball' },
+        ],
+        arrows: [{ from: [34, 38], to: [38, 32], label: 'approach' }],
+      },
+      {
+        stage: '02',
+        caption: 'Dip the shoulder and knee over the ball and hold it still.',
+        markers: [
+          { x: 40, y: 32, kind: 'player', label: 'You' },
+          { x: 48, y: 32, kind: 'opponent' },
+          { x: 43, y: 33, kind: 'ball' },
+        ],
+        arrows: [{ from: [40, 32], to: [44, 28], label: 'sell it', curve: -5 }],
+      },
+      {
+        stage: '03',
+        caption: 'Go the other way on his lean, then put your body between him and the ball.',
+        markers: [
+          { x: 42, y: 36, kind: 'player', label: 'You' },
+          { x: 50, y: 28, kind: 'opponent' },
+          { x: 46, y: 35, kind: 'ball' },
+        ],
+        arrows: [{ from: [42, 36], to: [56, 40], label: 'go the other way', curve: 4 }],
+        circles: [{ x: 59, y: 41, r: 6, label: 'space' }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Faking with the head only and leaving the feet still.',
+        'Touching the ball during the feint, which tells the defender where it is going.',
+        'Feinting from too far away, where the defender has time to read it.',
+      ],
+      tips: [
+        'Practise in front of a mirror with no ball and check the knee bends.',
+        'Have a partner call out whether your feint made him lean.',
+        'Combine the feint with a pass so defenders cannot simply wait for the dribble.',
+      ],
+      beginner:
+        'Walk through the feint against a passive partner. Your only goal is to make him lean once in five attempts, then add the push-off.',
+      advanced:
+        'Play 1v1 in a 10×10 m box against a defender who may not tackle during the feint. Score a point for every clean exit on the opposite side.',
+      drills: [
+        'Feint-and-go with a passive defender: 3 sets of 8 each way.',
+        '1v1 in a small box, feints only in the first phase.',
+        'Feint into a shot from the edge of the box.',
+      ],
+    },
+  },
+  {
+    id: 'sample-weighted-through-ball',
+    title: 'The Weighted Through Ball',
+    summary:
+      'Slide a pass into the space between the last defender and the goalkeeper, ahead of the runner rather than at his feet. The line is only half the pass — the weight decides whether it is a chance or a recovery.',
+    category: 'passing',
+    difficulty: 'Advanced',
+    practiceTime: '20 min',
+    sourceType: 'instagram',
+    sourceLabel: 'Demo reel · 0:34',
+    createdAt: '2026-11-18T12:10:00.000Z',
+    isDemo: true,
+    cover: '/img/passing.jpg',
+    keyPoints: [
+      'Pass into the space ahead of the run, never at the runner',
+      'Play it first time if the angle is already open',
+      'Weight it so the runner meets the ball in stride',
+    ],
+    steps: [
+      {
+        title: 'See the gap before the ball arrives',
+        body:
+          'Scan the last line while the ball is travelling to you. The gap between the centre-back and the full-back is only open for a moment, and you cannot find it after your first touch.',
+        cue: 'Look early, decide early.',
+      },
+      {
+        title: 'Open your body to the lane',
+        body:
+          'Take the ball across your body so your hips face the passing lane. If your body is square to the goal, the through ball becomes a stab with the outside of the foot and the weight goes.',
+        cue: 'Hips to the lane.',
+      },
+      {
+        title: 'Strike through the ball, not under it',
+        body:
+          'Use the inside of the foot with a firm, flat contact through the middle of the ball. The pass should stay on the ground and arrive rolling, not bouncing — a bouncing through ball is a goalkeeper\'s ball.',
+        cue: 'Flat contact, rolling ball.',
+      },
+      {
+        title: 'Disguise the pass until the last moment',
+        body:
+          'Shape as if you are playing square or backwards, then open the foot at contact. Defenders read the hips; showing them the wrong hips buys the runner the extra metre the pass needs.',
+        cue: 'Wrong shape, right pass.',
+      },
+      {
+        title: 'Follow the pass to support',
+        body:
+          'Move after playing it. If the runner is forced wide or the goalkeeper covers, the next pass has to come from somewhere — usually you, arriving at the edge of the box.',
+        cue: 'Play, then move.',
+      },
+    ],
+    technique: {
+      feet:
+        'Inside of the foot, ankle locked, contact through the middle so the ball stays low. The weight comes from the length of the follow-through, not from how hard you swing.',
+      body:
+        'Hips open to the lane, chest over the ball. Leaning back lifts the pass; leaning too far forward drags it short.',
+      timing:
+        'Play the pass as the runner starts his move, not after it. The defender reads the runner first — the ball has to be travelling before the defender can turn.',
+    },
+    matchApplication:
+      'Use it against a back line that holds a high line or steps up together, and in transition when the opponent has committed players forward. It is the pass that turns a midfield turnover into a one-on-one.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Find the gap between the last two defenders while the ball is travelling to you.',
+        markers: [
+          { x: 42, y: 32, kind: 'player', label: 'You' },
+          { x: 44, y: 33, kind: 'ball' },
+          { x: 56, y: 26, kind: 'opponent' },
+          { x: 56, y: 38, kind: 'opponent' },
+        ],
+        arrows: [],
+        circles: [{ x: 57, y: 32, r: 8, label: 'the gap' }],
+      },
+      {
+        stage: '02',
+        caption: 'Open the hips and slide it into the space ahead of the run.',
+        markers: [
+          { x: 44, y: 32, kind: 'player', label: 'You' },
+          { x: 46, y: 33, kind: 'ball' },
+          { x: 72, y: 29, kind: 'player', label: 'Runner' },
+        ],
+        arrows: [{ from: [46, 33], to: [65, 30], label: 'through ball', curve: -3 }],
+      },
+      {
+        stage: '03',
+        caption: 'Meet the ball in stride, then carry it away from the recovering defenders.',
+        markers: [
+          { x: 72, y: 30, kind: 'player', label: 'Runner' },
+          { x: 70, y: 31, kind: 'ball' },
+          { x: 64, y: 24, kind: 'opponent' },
+        ],
+        arrows: [{ from: [72, 30], to: [81, 34], label: 'meet in stride' }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Playing it at the runner\'s feet instead of into the space ahead of him.',
+        'Hitting it too firm and letting the goalkeeper collect it.',
+        'Passing after the runner has already moved, when the gap has closed.',
+      ],
+      tips: [
+        'Mark a target zone between two cones and demand the pass rolls through it.',
+        'Practise with a runner who starts on your look, not on the pass.',
+        'Count how many through balls stay on the ground out of ten.',
+      ],
+      beginner:
+        'Start unopposed with a stationary runner. Play the pass into a cone zone three metres ahead of him, then build to a moving runner.',
+      advanced:
+        'Play 5v4 with a last line that steps up. Score double for a goal that starts with a through ball played first time.',
+      drills: [
+        'Through-ball target zones: 3 sets of 6 each side.',
+        '5v4 transition game with a two-touch limit on the passer.',
+        'Pass-and-support: play the through ball, then arrive at the box edge for the cut-back.',
+      ],
+    },
+  },
+  {
+    id: 'sample-recovery-run',
+    title: 'The Recovery Run',
+    summary:
+      'When you are beaten, the first job is to get goal-side, not to win the ball back immediately. Sprint to the inside line, slow down as you arrive, and delay until the rest of the team is behind you.',
+    category: 'defending',
+    difficulty: 'Advanced',
+    practiceTime: '20 min',
+    sourceType: 'youtube',
+    sourceLabel: 'Demo tutorial · 0:47',
+    createdAt: '2026-11-15T19:00:00.000Z',
+    isDemo: true,
+    cover: '/img/defending.jpg',
+    keyPoints: [
+      'Sprint to the inside, not straight at the ball',
+      'Slow down as you arrive — arriving at full speed gets you beaten twice',
+      'Delay until a teammate is behind you',
+    ],
+    steps: [
+      {
+        title: 'Accept you are beaten and turn',
+        body:
+          'The moment the attacker is past you, stop chasing his heels and turn towards your own goal. Chasing from behind only gives him a push in the back and a free kick.',
+        cue: 'Turn first, then run.',
+      },
+      {
+        title: 'Sprint on the inside line',
+        body:
+          'Run the shortest line back towards your own goal, on the inside of the attacker. Getting goal-side is the whole point — if he reaches the box before you, no amount of effort matters.',
+        cue: 'Inside line, goal-side.',
+      },
+      {
+        title: 'Close the distance as you arrive',
+        body:
+          'The last five metres are a controlled approach, not a sprint. Come in at an angle so you can show him away from goal, and keep your eyes on the ball rather than his feet.',
+        cue: 'Angle in, eyes on the ball.',
+      },
+      {
+        title: 'Slow down and stay on your feet',
+        body:
+          'Brake before you reach him. A defender arriving at full speed either fouls or gets turned again. Arriving slower than him is what lets you react to his next touch.',
+        cue: 'Arrive slower than him.',
+      },
+      {
+        title: 'Delay and force him wide',
+        body:
+          'Hold him up until a teammate recovers behind you, then show him towards the touchline. The recovery run has done its job when the attack slows down, not when you win the ball.',
+        cue: 'Delay, then show him wide.',
+      },
+    ],
+    technique: {
+      feet:
+        'Short, quick steps on the recovery sprint, then small adjusting steps as you arrive. Heavy, long strides at the moment of contact are how defenders get turned.',
+      body:
+        'Side-on as you close, chest up and knees bent. Do not dive in — a defender on the floor has given the attacker a free run at goal.',
+      timing:
+        'Start the recovery the instant the ball passes you, not when the attacker is already five metres away. The first second of the run is the one that decides whether you get goal-side.',
+    },
+    matchApplication:
+      'Use it whenever you are beaten in transition or dragged out of position by a runner. The recovery run is not about heroics — it is the run that turns a clear chance into a contested one and gives your teammates time to get back.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Turn and sprint on the inside line the moment the ball goes past you.',
+        markers: [
+          { x: 44, y: 26, kind: 'player', label: 'You' },
+          { x: 60, y: 32, kind: 'opponent', label: 'Attacker' },
+          { x: 58, y: 33, kind: 'ball' },
+        ],
+        arrows: [{ from: [44, 26], to: [57, 24], label: 'recovery run', curve: -4 }],
+      },
+      {
+        stage: '02',
+        caption: 'Close the last five metres at an angle, eyes on the ball.',
+        markers: [
+          { x: 64, y: 28, kind: 'player', label: 'You' },
+          { x: 68, y: 34, kind: 'opponent' },
+          { x: 67, y: 35, kind: 'ball' },
+        ],
+        arrows: [{ from: [64, 28], to: [67, 31], label: 'close the gap' }],
+      },
+      {
+        stage: '03',
+        caption: 'Arrive slower than him, stay on your feet, and show him towards the touchline.',
+        markers: [
+          { x: 70, y: 30, kind: 'player', label: 'You' },
+          { x: 74, y: 36, kind: 'opponent' },
+          { x: 73, y: 37, kind: 'ball' },
+          { x: 80, y: 26, kind: 'player' },
+        ],
+        arrows: [{ from: [74, 36], to: [83, 40], label: 'force wide', dashed: true }],
+        circles: [{ x: 84, y: 26, r: 6, label: 'support' }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Chasing the attacker from behind instead of turning towards goal.',
+        'Arriving at full speed and diving in for a tackle that was never on.',
+        'Giving up on the run once he is inside the box.',
+      ],
+      tips: [
+        'Practise recovering from a five-metre head start and measure how quickly you get goal-side.',
+        'Have a partner call "turn" the moment you are beaten, so turning becomes automatic.',
+        'Reward delaying in training, not just tackles won.',
+      ],
+      beginner:
+        'Walk through the turn and the inside run with no ball, then build to a jog. The only target is to get between the attacker and goal.',
+      advanced:
+        'Play 2v2 with an attacker starting goal-side of you. Your target is to delay the attack for three seconds until a teammate recovers.',
+      drills: [
+        'Recovery sprints from a beaten position: 4 sets of 4.',
+        '2v2 with a three-second delay rule before any tackle is allowed.',
+        'Recovery into a 1v1 in the box, showing the attacker wide.',
+      ],
+    },
+  },
 ];
