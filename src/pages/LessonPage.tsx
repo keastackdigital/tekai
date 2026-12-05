@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { useApp } from '../lib/state';
 import { categoryById } from '../data/categories';
-import { formatDate } from '../lib/utils';
+import { usePageTitle } from '../lib/usePageTitle';
 import { DiagramView } from '../components/DiagramView';
 import { LessonCard } from '../components/LessonCard';
 import { EmptyState } from '../components/EmptyState';
@@ -13,7 +13,6 @@ import {
   ClockIcon,
   HeartIcon,
   InfoIcon,
-  LinkIcon,
   TargetIcon,
   WarningIcon,
   XIcon,
@@ -22,8 +21,9 @@ import {
 
 export function LessonPage() {
   const { id = '' } = useParams();
-  const { getLesson, isSaved, isFavourite, saveLesson, toggleFavourite, allLessons, notify } = useApp();
+  const { getLesson, isSaved, isFavourite, saveLesson, toggleFavourite, allLessons } = useApp();
   const lesson = getLesson(id);
+  usePageTitle(lesson?.title ?? 'Lesson not found');
 
   if (!lesson) {
     return (
@@ -50,19 +50,31 @@ export function LessonPage() {
   const category = categoryById(lesson.category);
   const saved = isSaved(lesson.id);
   const favourite = isFavourite(lesson.id);
-  const related = allLessons.filter((l) => l.category === lesson.category && l.id !== lesson.id).slice(0, 2);
+  const related = allLessons
+    .filter(
+      (l) =>
+        l.category === lesson.category &&
+        l.id !== lesson.id &&
+        l.title.trim().toLowerCase() !== lesson.title.trim().toLowerCase(),
+    )
+    .slice(0, 2);
 
   return (
     <main className="page">
-      <Link to="/library" className="btn btn-ghost btn-sm" style={{ marginBottom: 16 }}>
-        <ChevronLeft size={14} /> Back
+      <Link to={`/explore/${lesson.category}`} className="btn btn-ghost btn-sm" style={{ marginBottom: 16 }}>
+        <ChevronLeft size={14} /> {category?.name ?? 'Explore'}
       </Link>
 
       <section className="lesson-hero">
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-          <span className="badge badge-accent">{category?.name}</span>
+          <Link to={`/explore/${lesson.category}`} className="badge badge-accent">
+            {category?.name}
+          </Link>
           <span className={`badge badge-${lesson.difficulty.toLowerCase()}`}>{lesson.difficulty}</span>
-          {lesson.isDemo && <span className="badge badge-demo">Demo lesson</span>}
+          <span className="badge badge-outline">
+            <ClockIcon size={12} /> {lesson.practiceTime}
+          </span>
+          {lesson.isDemo && <span className="badge badge-demo">Demo</span>}
         </div>
         <h1 className="h1" style={{ marginTop: 14, maxWidth: '20ch' }}>
           {lesson.title}
@@ -71,15 +83,6 @@ export function LessonPage() {
           {lesson.summary}
         </p>
 
-        <div className="lesson-meta">
-          <span className="badge badge-outline">
-            <ClockIcon size={12} /> {lesson.practiceTime}
-          </span>
-          <span className="badge badge-outline">
-            <LinkIcon size={12} /> {lesson.sourceLabel}
-          </span>
-          <span className="badge badge-outline">Added {formatDate(lesson.createdAt)}</span>
-        </div>
 
         <div className="row" style={{ marginTop: 20, flexWrap: 'wrap' }}>
           {saved ? (
@@ -91,9 +94,6 @@ export function LessonPage() {
               <BookmarkIcon size={15} /> Save to library
             </button>
           )}
-          <button className="btn btn-ghost" onClick={() => notify('Sharing links arrive with accounts in a later version.', 'info')}>
-            Share lesson
-          </button>
         </div>
       </section>
 
@@ -244,11 +244,6 @@ export function LessonPage() {
                 </span>
               </div>
             </div>
-            {!saved && (
-              <button className="btn btn-primary btn-block" style={{ marginTop: 14 }} onClick={() => saveLesson(lesson.id)}>
-                Save to library
-              </button>
-            )}
           </div>
 
           <div className="card">

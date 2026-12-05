@@ -3,12 +3,14 @@ import { categoryById } from '../data/categories';
 import { useApp } from '../lib/state';
 import { LessonCard } from '../components/LessonCard';
 import { EmptyState } from '../components/EmptyState';
+import { usePageTitle } from '../lib/usePageTitle';
 import { ArrowRight, ChevronLeft, CompassIcon, SparkIcon } from '../components/Icons';
 
 export function CategoryPage() {
   const { categoryId = '' } = useParams();
   const category = categoryById(categoryId);
   const { allLessons } = useApp();
+  usePageTitle(category?.name ?? 'Category not found');
 
   if (!category) {
     return (

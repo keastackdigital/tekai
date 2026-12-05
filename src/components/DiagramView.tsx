@@ -136,7 +136,7 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
   return (
     <div className="diagram-panel">
       <div className="diagram-canvas">
-        <svg viewBox="0 0 100 64" role="img" aria-label={`${title} stage ${diagram.stage}: ${diagram.caption}`}>
+        <svg viewBox="0 0 100 64" role="img" aria-label={`${title}, stage ${diagram.stage}: ${diagram.caption}`}>
           <defs>
             <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="4.6" refY="3" orient="auto">
               <path d="M0,0 L6,3 L0,6 Z" fill="#c8ff3c" />
@@ -298,6 +298,7 @@ export function DiagramView({ diagrams, title }: { diagrams: Diagram[]; title: s
             key={d.stage}
             role="tab"
             aria-selected={i === index}
+            aria-label={`Stage ${d.stage}`}
             className={i === index ? 'active' : ''}
             onClick={() => setIndex(i)}
           >

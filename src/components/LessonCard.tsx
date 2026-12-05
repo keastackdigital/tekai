@@ -9,7 +9,6 @@ interface Props {
   lesson: Lesson;
   entry?: SavedEntry;
   onRemove?: (id: string) => void;
-  compact?: boolean;
 }
 
 export function LessonCard({ lesson, entry, onRemove }: Props) {
@@ -52,6 +51,12 @@ export function LessonCard({ lesson, entry, onRemove }: Props) {
           <span className="row" style={{ gap: 4 }}>
             <ClockIcon size={12} /> {lesson.practiceTime}
           </span>
+          {entry && (
+            <>
+              <span className="sep">·</span>
+              <span>Saved {formatDate(entry.savedAt)}</span>
+            </>
+          )}
         </div>
       </div>
     </article>

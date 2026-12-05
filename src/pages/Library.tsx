@@ -6,6 +6,7 @@ import type { Difficulty } from '../types';
 import { LessonCard, LessonListRow } from '../components/LessonCard';
 import { EmptyState } from '../components/EmptyState';
 import { GridIcon, HeartIcon, LibraryIcon, ListIcon, SearchIcon, SparkIcon, XIcon } from '../components/Icons';
+import { usePageTitle } from '../lib/usePageTitle';
 
 const difficultyOptions: Difficulty[] = ['Beginner', 'Intermediate', 'Advanced'];
 
@@ -17,6 +18,7 @@ export function Library() {
   const [favouritesOnly, setFavouritesOnly] = useState(false);
   const [sort, setSort] = useState<'recent' | 'name'>('recent');
   const [view, setView] = useState<'grid' | 'list'>('grid');
+  usePageTitle('My library');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

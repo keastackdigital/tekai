@@ -6,22 +6,16 @@ import { Toasts } from './Toasts';
 import { CompassIcon, HomeIcon, LibraryIcon, SparkIcon, UserIcon } from './Icons';
 
 const navItems = [
-  { to: '/', label: 'Dashboard', icon: HomeIcon, end: true },
-  { to: '/analyze', label: 'Analyse video', icon: SparkIcon },
-  { to: '/library', label: 'My library', icon: LibraryIcon },
-  { to: '/explore', label: 'Explore', icon: CompassIcon },
-  { to: '/profile', label: 'Profile', icon: UserIcon },
+  { to: '/', label: 'Dashboard', short: 'Home', icon: HomeIcon, end: true },
+  { to: '/analyze', label: 'Analyse video', short: 'Analyse', icon: SparkIcon },
+  { to: '/library', label: 'My library', short: 'Library', icon: LibraryIcon },
+  { to: '/explore', label: 'Explore', short: 'Explore', icon: CompassIcon },
+  { to: '/profile', label: 'Profile', short: 'Profile', icon: UserIcon },
 ];
 
 const mobileItems = navItems.filter((i) => i.to !== '/analyze');
 
-const titles: Record<string, string> = {
-  '/': 'Dashboard',
-  '/analyze': 'Video analysis',
-  '/library': 'My library',
-  '/explore': 'Explore',
-  '/profile': 'Profile & settings',
-};
+
 
 function initials(name: string) {
   return name
@@ -48,12 +42,11 @@ export function AppShell() {
     window.scrollTo({ top: 0 });
   }, [location.pathname]);
 
-  const title =
-    titles[location.pathname] ??
-    (location.pathname.startsWith('/lesson') ? 'Lesson' : location.pathname.startsWith('/explore') ? 'Explore' : 'TekAI');
-
   return (
     <div className="app-shell">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <aside className="sidebar">
         <Logo />
         <nav className="nav" aria-label="Main">
@@ -87,11 +80,9 @@ export function AppShell() {
         </NavLink>
       </aside>
 
-      <div className="main">
+      <div className="main" id="main" tabIndex={-1}>
         <header className={`topbar${scrolled ? ' scrolled' : ''}`}>
-          <div className="row" style={{ gap: 12 }}>
-            <span className="topbar-title">{title}</span>
-          </div>
+          <span className="topbar-spacer" />
           <div className="topbar-actions">
             <NavLink to="/analyze" className="btn btn-primary btn-sm">
               <PlusIcon size={14} /> New analysis
@@ -106,10 +97,10 @@ export function AppShell() {
       </div>
 
       <nav className="mobile-nav" aria-label="Mobile">
-        {mobileItems.slice(0, 2).map(({ to, label, icon: NavIcon, end }) => (
+        {mobileItems.slice(0, 2).map(({ to, short, icon: NavIcon, end }) => (
           <NavLink key={to} to={to} end={end} className={({ isActive }) => (isActive ? 'active' : '')}>
             <NavIcon size={19} />
-            {label.split(' ')[0]}
+            {short}
           </NavLink>
         ))}
         <NavLink to="/analyze" className={({ isActive }) => (isActive ? 'active' : '')} aria-label="Analyse a video">
@@ -129,10 +120,10 @@ export function AppShell() {
           </span>
           Analyse
         </NavLink>
-        {mobileItems.slice(2).map(({ to, label, icon: NavIcon }) => (
+        {mobileItems.slice(2).map(({ to, short, icon: NavIcon }) => (
           <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'active' : '')}>
             <NavIcon size={19} />
-            {label.split(' ')[0]}
+            {short}
           </NavLink>
         ))}
       </nav>

@@ -16,6 +16,18 @@
       rel="stylesheet"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply the saved theme before first paint so a light workspace does not flash dark.
+      try {
+        var saved = JSON.parse(localStorage.getItem('tekai.workspace.v1') || 'null');
+        if (saved && saved.preferences) {
+          if (saved.preferences.theme) document.documentElement.dataset.theme = saved.preferences.theme;
+          document.documentElement.dataset.motion = saved.preferences.reducedMotion ? 'reduced' : 'full';
+        }
+      } catch (error) {
+        /* first visit or storage blocked — the defaults are fine */
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

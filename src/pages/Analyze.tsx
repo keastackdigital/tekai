@@ -6,6 +6,7 @@ import { suggestedPrompts } from '../data/prompts';
 import { activeProvider, analysisStages, isDemoMode } from '../lib/analysis/provider';
 import { checkVideoUrl, formatBytes, MAX_UPLOAD_BYTES } from '../lib/utils';
 import { useApp } from '../lib/state';
+import { usePageTitle } from '../lib/usePageTitle';
 import {
   BallIcon,
   CheckIcon,
@@ -23,6 +24,7 @@ export function Analyze() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { addLesson, notify } = useApp();
+  usePageTitle('Analyse a video');
 
   const [mode, setMode] = useState<'url' | 'upload'>(params.get('mode') === 'upload' ? 'upload' : 'url');
   const [url, setUrl] = useState(params.get('url') ?? '');
@@ -188,8 +190,7 @@ export function Analyze() {
           <div className="demo-note" style={{ marginTop: 18 }}>
             <WarningIcon size={15} />
             <span>
-              <strong>Demonstration mode.</strong> No video content is downloaded, uploaded or analysed. TekAI will
-              select a coaching template and personalise it so you can see the full lesson experience.
+              <strong>Demo mode.</strong> No video is downloaded or analysed; a coaching template is used.
             </span>
           </div>
         </div>
@@ -387,8 +388,7 @@ export function Analyze() {
           <div className="demo-note">
             <WarningIcon size={15} />
             <span>
-              <strong>Demonstration mode.</strong> No AI video model is connected yet. Submitting returns a realistic
-              sample lesson built from hand-written coaching templates — clearly labelled as demo content.
+              <strong>Demo mode.</strong> Submitting returns a template-based lesson, labelled as demo content.
             </span>
           </div>
 

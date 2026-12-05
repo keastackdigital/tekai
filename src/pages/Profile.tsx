@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../lib/state';
 import { categories } from '../data/categories';
 import { categoryById } from '../data/categories';
-import { formatShortDate } from '../lib/utils';
 import type { Difficulty, Theme } from '../types';
-import { CheckIcon, InfoIcon, MoonIcon, SparkIcon, SunIcon, UserIcon, ZapIcon } from '../components/Icons';
+import { CheckIcon, InfoIcon, MoonIcon, SparkIcon, SunIcon, UserIcon } from '../components/Icons';
+import { usePageTitle } from '../lib/usePageTitle';
 
 const positions = ['Goalkeeper', 'Centre-back', 'Full-back', 'Defensive midfielder', 'Central midfielder', 'Attacking midfielder', 'Winger', 'Striker'];
 const levels: Difficulty[] = ['Beginner', 'Intermediate', 'Advanced'];
@@ -24,6 +24,22 @@ export function Profile() {
   const { state, savedEntries, savedLessons, recentAnalyses, updateProfile, updatePreferences, resetDemo } = useApp();
   const [form, setForm] = useState(state.profile);
   const [confirmReset, setConfirmReset] = useState(false);
+  usePageTitle('Profile & settings');
+
+  const weekStart = new Date();
+  weekStart.setHours(0, 0, 0, 0);
+  weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+  const activityDates = [...savedEntries.map((s) => s.savedAt), ...recentAnalyses.map((l) => l.createdAt)];
+  const weekActivity = weekdays.map((_, i) => {
+    const day = new Date(weekStart);
+    day.setDate(weekStart.getDate() + i);
+    const next = new Date(day);
+    next.setDate(day.getDate() + 1);
+    return activityDates.some((iso) => {
+      const at = new Date(iso);
+      return at >= day && at < next;
+    });
+  });
 
   const categoryCounts = categories
     .map((c) => ({
@@ -60,11 +76,6 @@ export function Profile() {
             <span className="badge badge-accent">{savedEntries.length} saved lessons</span>
             <span className="badge badge-outline">{recentAnalyses.length} analyses</span>
           </div>
-        </div>
-        <div style={{ textAlign: 'right' }}>
-          <span className="tiny muted">Member since</span>
-          <p style={{ fontWeight: 600, marginTop: 4 }}>{formatShortDate(new Date().toISOString())}</p>
-          <p className="tiny muted">Demo workspace</p>
         </div>
       </section>
 
@@ -188,7 +199,7 @@ export function Profile() {
             <div className="switch-row">
               <div>
                 <h4>Appearance</h4>
-                <p>TekAI is designed dark. Light mode is available for bright environments.</p>
+                <p>Choose a dark or light interface.</p>
               </div>
               <div className="segmented">
                 {(['dark', 'light'] as Theme[]).map((t) => (
@@ -238,7 +249,7 @@ export function Profile() {
             <div className="switch-row">
               <div>
                 <h4>Reduce motion</h4>
-                <p>Turns off page transitions and scanning animations.</p>
+                <p>Turns off page transitions and other animation.</p>
               </div>
               <button
                 className={`switch${state.preferences.reducedMotion ? ' on' : ''}`}
@@ -276,7 +287,7 @@ export function Profile() {
               <span className="field-label">This week</span>
               <div className="chip-row" style={{ marginTop: 8 }}>
                 {weekdays.map((d, i) => {
-                  const active = (new Date().getDay() + 6) % 7 >= i;
+                  const active = weekActivity[i];
                   return (
                     <span
                       key={d}
@@ -291,23 +302,6 @@ export function Profile() {
                   );
                 })}
               </div>
-            </div>
-          </div>
-
-          <div className="card">
-            <div className="row" style={{ gap: 8, marginBottom: 8 }}>
-              <ZapIcon size={15} style={{ color: 'var(--accent)' }} />
-              <h2 className="h3" style={{ fontSize: 15 }}>
-                AI connection
-              </h2>
-            </div>
-            <p className="tiny" style={{ color: 'var(--text-soft)', lineHeight: 1.65 }}>
-              The demonstration engine is active: lessons come from reviewed coaching templates. To connect a real
-              video model, implement the analysis provider and supply keys through server-side environment variables
-              — never in the client bundle.
-            </p>
-            <div className="badge badge-demo" style={{ marginTop: 10 }}>
-              Demo provider
             </div>
           </div>
 

@@ -5,6 +5,7 @@ import { VideoImport } from '../components/VideoImport';
 import { LessonCard, LessonMiniRow } from '../components/LessonCard';
 import { EmptyState } from '../components/EmptyState';
 import { ArrowRight, BookmarkIcon, SparkIcon } from '../components/Icons';
+import { usePageTitle } from '../lib/usePageTitle';
 
 function startOfWeek() {
   const d = new Date();
@@ -17,6 +18,7 @@ function startOfWeek() {
 export function Dashboard() {
   const { state, savedEntries, savedLessons, recentAnalyses } = useApp();
   const firstName = state.profile.name.split(' ')[0];
+  usePageTitle('Dashboard');
 
   const weekStart = startOfWeek();
   const thisWeek = [...state.lessons.map((l) => l.createdAt), ...savedEntries.map((s) => s.savedAt)].filter(
@@ -38,19 +40,24 @@ export function Dashboard() {
 
   const suggested = categories.filter((c) => c.id !== 'speed').slice(0, 4);
 
+  const focusCounts: Record<string, number> = {};
+  for (const { lesson } of savedLessons) focusCounts[lesson.category] = (focusCounts[lesson.category] ?? 0) + 1;
+  for (const lesson of recentAnalyses) focusCounts[lesson.category] = (focusCounts[lesson.category] ?? 0) + 1;
+  const focusId = Object.entries(focusCounts).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const focus = categoryById(focusId ?? 'dribbling')?.short ?? '—';
+
   return (
     <main className="page">
       <div className="row-between" style={{ marginBottom: 20, flexWrap: 'wrap' }}>
         <div>
           <h1 className="h2">Welcome back, {firstName}.</h1>
           <p className="lede" style={{ marginTop: 6 }}>
-            {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} · You are{' '}
+            {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} ·{' '}
             {state.preferences.weeklyTarget - thisWeek > 0
               ? `${state.preferences.weeklyTarget - thisWeek} lesson${
                   state.preferences.weeklyTarget - thisWeek === 1 ? '' : 's'
-                }`
-              : 'on track'}{' '}
-            from this week’s target.
+                } to go this week.`
+              : 'Weekly target met.'}
           </p>
         </div>
         <Link to="/library" className="btn btn-ghost btn-sm">
@@ -79,9 +86,9 @@ export function Dashboard() {
         <div className="stat">
           <span className="stat-label">Focus</span>
           <span className="stat-value" style={{ fontSize: 17, lineHeight: 1.3, marginTop: 4 }}>
-            {categoryById(state.lessons[0]?.category ?? 'dribbling')?.short ?? 'Dribbling'}
+            {focus}
           </span>
-          <span className="stat-note">Most studied category</span>
+          <span className="stat-note">Most saved or analysed</span>
         </div>
       </div>
 
