@@ -17,8 +17,8 @@ interface Placement {
 const CHAR_WIDTH_RATIO = 0.62;
 const LABEL_PADDING = 0.6;
 /** Captions are drawn only this close (in diagram units) to what they name; further ones are dropped. */
-const MAX_ARROW_GAP = 4.2;
-const MAX_MARKER_GAP = 5.4;
+const MAX_ARROW_GAP = 3.4;
+const MAX_MARKER_GAP = 4.8;
 /** Directions sampled around an anchor, nearest-first in preference order. */
 const DIRECTIONS = [-90, 90, 0, 180, -45, -135, 45, 135, -68, 68, -22, 22, -112, 112, -158, 158];
 const SEARCH_STEP = 0.5;
