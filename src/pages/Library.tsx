@@ -45,10 +45,7 @@ export function Library() {
     <main className="page">
       <div className="page-head">
         <div>
-          <span className="eyebrow">Personal collection</span>
-          <h1 className="h1" style={{ marginTop: 8 }}>
-            My library
-          </h1>
+          <h1 className="h1">My library</h1>
           <p className="lede" style={{ marginTop: 8 }}>
             {savedEntries.length} saved lesson{savedEntries.length === 1 ? '' : 's'} ·{' '}
             {savedEntries.filter((s) => s.favourite).length} favourite

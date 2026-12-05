@@ -73,10 +73,7 @@ export function AppShell() {
 
         <div className="sidebar-card">
           <span className="mono">Demo workspace</span>
-          <p>
-            TekAI is running its demonstration engine. Lessons are coaching templates until a video AI backend is
-            connected.
-          </p>
+          <p>Lessons come from the demonstration engine and are coaching templates, not analyses of real footage.</p>
         </div>
 
         <NavLink to="/profile" className="user-chip">
@@ -126,7 +123,6 @@ export function AppShell() {
               display: 'grid',
               placeItems: 'center',
               marginTop: -10,
-              boxShadow: '0 10px 22px -10px rgba(200,255,60,.9)',
             }}
           >
             <PlusIcon size={20} />

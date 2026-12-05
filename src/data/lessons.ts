@@ -996,4 +996,935 @@ export const sampleLessons: Lesson[] = [
       ],
     },
   },
+  {
+    id: 'sample-outside-cut',
+    title: 'The Outside Cut',
+    summary:
+      'Cut the ball across the defender with the outside of the foot and go the other way. The cut itself is small — the separation comes from how fast you get your hips over the new line.',
+    category: 'dribbling',
+    difficulty: 'Advanced',
+    practiceTime: '20 min',
+    sourceType: 'youtube',
+    sourceLabel: 'Demo tutorial · 0:38',
+    createdAt: '2026-11-21T17:10:00.000Z',
+    isDemo: true,
+    cover: '/img/dribbling.jpg',
+    keyPoints: [
+      'Attack the defender\'s front foot, then cut behind it',
+      'Contact the outside of the ball, not the top of it',
+      'The first step after the cut is a crossover, not a wide step',
+    ],
+    steps: [
+      {
+        title: 'Carry straight at the defender\'s front foot',
+        body:
+          'Approach so the ball is on the side of the defender\'s planted foot. If you attack his back foot he can simply drop a step and stay in front of you. Keep the ball close — a long carry tells him exactly when you are committed.',
+        cue: 'Aim at the front foot, ball close.',
+      },
+      {
+        title: 'Shape to go inside',
+        body:
+          'Open the hips and drop the shoulder on the inside as if you were going to cut across him. Most defenders will shift their weight to block the inside lane. You are not going inside — you are making him lean that way.',
+        cue: 'Hips open, shoulder drops.',
+      },
+      {
+        title: 'Cut across the ball with the outside of the foot',
+        body:
+          'Swing the foot around the outside of the ball and strike through its middle, sending it across the defender\'s path. Keep the contact short: the ball only needs to travel a stride and a half to the other side of him.',
+        cue: 'Outside of the foot, through the middle.',
+      },
+      {
+        title: 'Cross over and get the hips round',
+        body:
+          'The foot that made the cut lands across your body, and the trailing leg steps out behind it. Turning the hips fully is what stops the defender recovering with one lunge. If your hips stay square, he only has to reach a leg across.',
+        cue: 'Hips turn before the second step.',
+      },
+      {
+        title: 'Accelerate along the new line',
+        body:
+          'Two hard steps on the new line, then re-screen the ball with your body. The cut has bought you half a metre; the acceleration is what turns that into a clean run at goal or a cross.',
+        cue: 'Two steps, then screen.',
+      },
+    ],
+    technique: {
+      feet:
+        'Contact with the outside of the foot, ankle locked and toes slightly up so the ball runs flat along the ground. A loose ankle makes the ball bounce and gives the defender time to recover.',
+      body:
+        'Chest over the ball, hips low. The turn comes from the hips and shoulders together; bending only at the waist leaves your feet behind and the cut goes nowhere.',
+      timing:
+        'Cut as the defender\'s front foot lands. He cannot push off that foot in the new direction, so the first metre is yours without a race.',
+    },
+    matchApplication:
+      'Use it against a defender who shows you the line instead of the inside, and in the final third when a full-back is closing you down at speed. It is less useful against a defender who stays on his feet and waits — against that player, a smaller cut and a quick second touch work better than one big change of direction.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Carry at the defender\'s front foot so the ball is on the side he has to protect.',
+        markers: [
+          { x: 40, y: 32, kind: 'player', label: 'You' },
+          { x: 50, y: 30, kind: 'opponent', label: 'Defender' },
+          { x: 43, y: 34, kind: 'ball' },
+        ],
+        arrows: [{ from: [34, 38], to: [40, 32], label: 'approach' }],
+        circles: [{ x: 50, y: 30, r: 6, label: 'front foot' }],
+      },
+      {
+        stage: '02',
+        caption: 'Open the hips and shape to go inside. The defender shifts his weight to block it.',
+        markers: [
+          { x: 42, y: 32, kind: 'player', label: 'You' },
+          { x: 51, y: 32, kind: 'opponent' },
+          { x: 45, y: 30, kind: 'ball' },
+        ],
+        arrows: [
+          { from: [42, 32], to: [46, 29], label: 'shape inside', curve: -5 },
+          { from: [51, 32], to: [53, 29], label: 'commits', dashed: true, curve: 3 },
+        ],
+      },
+      {
+        stage: '03',
+        caption: 'Cut across him with the outside of the foot, cross over, and accelerate along the new line.',
+        markers: [
+          { x: 44, y: 38, kind: 'player', label: 'You' },
+          { x: 54, y: 30, kind: 'opponent' },
+          { x: 48, y: 36, kind: 'ball' },
+        ],
+        arrows: [{ from: [44, 38], to: [60, 40], label: 'outside cut', curve: 4 }],
+        circles: [{ x: 62, y: 41, r: 7, label: 'space to attack' }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Cutting with the inside of the foot — the ball travels into the defender, not past him.',
+        'Staying square through the turn, which lets the defender recover with one step.',
+        'Taking a huge first touch after the cut and losing the ball into touch.',
+      ],
+      tips: [
+        'Place two cones a stride and a half apart and cut from one to the other, both feet.',
+        'Film the move from behind and check whether your hips actually turn.',
+        'Practise the cut at 70% pace until the crossover step is automatic, then add speed.',
+      ],
+      beginner:
+        'Start unopposed with the ball rolling. Cut from cone to cone slowly, checking that the outside of the foot contacts the middle of the ball. Ten clean reps per foot, then add a walking defender.',
+      advanced:
+        'Add a defender at full speed and a second defender five metres behind. Your target is to beat the first man and have the ball under control before the second arrives.',
+      drills: [
+        'Cone-to-cone outside cuts: 3 sets of 10 per foot.',
+        '1v1 in a 10×14 m channel, defender starting side-on.',
+        'Cut-and-cross: beat the man, then deliver into a target zone in under three seconds.',
+      ],
+    },
+  },
+  {
+    id: 'sample-wall-pass',
+    title: 'The Wall Pass',
+    summary:
+      'Play into a teammate and get it back first time behind the defender. The pass is the easy part — the run and the timing of the return are what actually beat the marker.',
+    category: 'passing',
+    difficulty: 'Beginner',
+    practiceTime: '15 min',
+    sourceType: 'youtube',
+    sourceLabel: 'Demo tutorial · 0:44',
+    createdAt: '2026-11-19T11:25:00.000Z',
+    isDemo: true,
+    cover: '/img/passing.jpg',
+    keyPoints: [
+      'Pass into your partner\'s front foot so he can return it in one touch',
+      'Start the run as the ball leaves your foot, not after it comes back',
+      'Ask for the return into the space ahead of you, never at your feet',
+    ],
+    steps: [
+      {
+        title: 'Draw the defender towards you',
+        body:
+          'Carry the ball at the defender until he commits a step. If he stays in his shape, the wall pass has no space to exploit — you are using him as the trigger, not just your teammate.',
+        cue: 'Make him step first.',
+      },
+      {
+        title: 'Pass firmly into your partner\'s front foot',
+        body:
+          'Play the ball to the foot nearest you, at a pace that lets him return it with one touch. A soft pass forces him to control it first, and that extra touch gives the defender time to turn.',
+        cue: 'Firm pass, front foot.',
+      },
+      {
+        title: 'Run past the defender\'s shoulder as the ball travels',
+        body:
+          'Move the moment the ball leaves your foot. Running after the return arrives is too late — by then the defender has turned with you. Go on the outside of his shoulder so he has to spin to follow.',
+        cue: 'Go on the pass, not the return.',
+      },
+      {
+        title: 'Meet the return in stride',
+        body:
+          'Your partner plays it into the space ahead of your run, not at you. Stay on your toes and take the return with the foot furthest from the defender so your body shields the ball.',
+        cue: 'Receive on the far foot.',
+      },
+      {
+        title: 'Carry into the space behind',
+        body:
+          'One touch out of your feet and accelerate. The wall pass has taken one defender out of the game; the next decision is whether to drive, cross or find the third man.',
+        cue: 'First touch forward.',
+      },
+    ],
+    technique: {
+      feet:
+        'Side-foot pass with the ankle locked, striking through the middle of the ball. The return should be played with the inside of the foot, low and firm — a bouncing return is a lost wall pass.',
+      body:
+        'Stay low through the pass so you can accelerate immediately. If you stand up to pass, your first step after the return is slow.',
+      timing:
+        'The run starts on the pass, and the return is played as you draw level with the defender. Either one early or late and the defender recovers.',
+    },
+    matchApplication:
+      'The wall pass is the simplest way through a defender who presses you in a straight line. It works best near the touchline, where the defender has no room to recover, and around the box, where a quick return puts you in behind the last line.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Carry at the defender until he steps, then pass firmly into your partner\'s front foot.',
+        markers: [
+          { x: 36, y: 32, kind: 'player', label: 'You' },
+          { x: 46, y: 24, kind: 'player', label: 'Partner' },
+          { x: 46, y: 38, kind: 'opponent', label: 'Defender' },
+          { x: 38, y: 33, kind: 'ball' },
+        ],
+        arrows: [{ from: [36, 32], to: [46, 24], label: 'pass into feet' }],
+      },
+      {
+        stage: '02',
+        caption: 'Run past his shoulder on the pass. The return goes into the space ahead of you.',
+        markers: [
+          { x: 40, y: 34, kind: 'player', label: 'You' },
+          { x: 47, y: 25, kind: 'player', label: 'Partner' },
+          { x: 44, y: 33, kind: 'opponent' },
+          { x: 45, y: 28, kind: 'ball' },
+        ],
+        arrows: [
+          { from: [47, 25], to: [50, 30], label: 'return' },
+          { from: [40, 34], to: [51, 32], label: 'run', dashed: true },
+        ],
+      },
+      {
+        stage: '03',
+        caption: 'Take the return in stride on the far foot, then carry into the space behind.',
+        markers: [
+          { x: 56, y: 31, kind: 'player', label: 'You' },
+          { x: 59, y: 32, kind: 'ball' },
+          { x: 47, y: 32, kind: 'opponent' },
+        ],
+        arrows: [{ from: [56, 31], to: [66, 29], label: 'carry into space' }],
+        circles: [{ x: 68, y: 29, r: 7, label: 'space behind' }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Playing the pass too softly, so your partner needs two touches.',
+        'Standing still until the return is played.',
+        'Running straight at the defender instead of past his shoulder.',
+      ],
+      tips: [
+        'Count the touches out loud — a good wall pass is three touches in total.',
+        'Practise with a partner against one passive defender, then one who can intercept.',
+        'Mark a target zone five metres behind the defender and demand the return lands in it.',
+      ],
+      beginner:
+        'Walk through it first: pass, move, receive, pass. No defender. Speed up only when the pass and the run happen together.',
+      advanced:
+        'Do it at full pace with a live defender who may follow the return. Your target is to complete the wall pass and end with a forward pass or a shot within three seconds.',
+      drills: [
+        'Pairs wall pass in a 10×10 m box: 3 sets of 10 per side.',
+        '3v2 with a bonus point for a completed wall pass.',
+        'Wall-pass-and-finish from the edge of the box.',
+      ],
+    },
+  },
+  {
+    id: 'sample-near-post-drive',
+    title: 'The Near-Post Laces Drive',
+    summary:
+      'Strike across the ball with the laces to squeeze it inside the near post from a tight angle. The shot stays low because the contact is above the middle of the ball and the follow-through is short.',
+    category: 'shooting',
+    difficulty: 'Advanced',
+    practiceTime: '20 min',
+    sourceType: 'instagram',
+    sourceLabel: 'Demo reel · 0:29',
+    createdAt: '2026-11-16T15:40:00.000Z',
+    isDemo: true,
+    cover: '/img/shooting.jpg',
+    keyPoints: [
+      'Aim at the inside edge of the near post, not the middle of the goal',
+      'Contact above the middle of the ball to keep the shot down',
+      'Short follow-through — a long swing lifts the ball over the bar',
+    ],
+    steps: [
+      {
+        title: 'Open the hips before the ball arrives',
+        body:
+          'Take the pass with the hips already half-turned towards goal. If you have to open up after the touch, the goalkeeper has time to set and the near post closes.',
+        cue: 'Hips open on the touch.',
+      },
+      {
+        title: 'Plant the standing foot beside the ball',
+        body:
+          'The standing foot lands level with the ball, slightly to the side, toes pointing at the target. Plant it too far behind the ball and the strike goes up; too far in front and you lose all the power.',
+        cue: 'Foot level with the ball.',
+      },
+      {
+        title: 'Strike across the ball with the laces',
+        body:
+          'Contact the ball above its midline and slightly on the far side, driving through it towards the near post. The locked ankle does the work — a floppy ankle sends the shot anywhere.',
+        cue: 'Laces, above the middle.',
+      },
+      {
+        title: 'Keep the follow-through short and low',
+        body:
+          'Stop the leg soon after contact, around hip height. A full, high follow-through is how players put good positions over the bar. The shorter swing keeps the ball under the crossbar and recovers your balance for a rebound.',
+        cue: 'Stop the leg at hip height.',
+      },
+      {
+        title: 'Follow the shot in',
+        body:
+          'Take two steps towards goal after the strike. Goalkeepers spill low drives, and the player who follows in gets the easiest chance of the match.',
+        cue: 'Two steps after the shot.',
+      },
+    ],
+    technique: {
+      feet:
+        'Strike with the laces, toes pointing down and ankle locked. Contact above the ball\'s centre line keeps the shot flat; contact underneath it is what sends shots over the bar.',
+      body:
+        'Chest over the ball at contact, head still. Do not lean back — leaning back opens the body and lifts the shot. Land on the striking foot and stay balanced.',
+      timing:
+        'Shoot early, before the goalkeeper sets his feet. The near post is only open for the half-second between his last step and his set position.',
+    },
+    matchApplication:
+      'The near-post drive is the shot for a tight angle, a cut-back from the byline, or any situation where the goalkeeper is expecting a cross. Hit it hard and low and you only need a small target — a goalkeeper who has cheated towards the far post cannot get down in time.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Open the hips on the touch so you can shoot without resetting your feet.',
+        markers: [
+          { x: 76, y: 32, kind: 'player', label: 'You' },
+          { x: 79, y: 33, kind: 'ball' },
+          { x: 70, y: 30, kind: 'opponent', label: 'Defender' },
+        ],
+        arrows: [{ from: [70, 30], to: [76, 32], label: 'closes down', dashed: true }],
+      },
+      {
+        stage: '02',
+        caption: 'Plant beside the ball and strike across it with the laces, aiming inside the near post.',
+        markers: [
+          { x: 82, y: 34, kind: 'player', label: 'You' },
+          { x: 84, y: 32, kind: 'ball' },
+          { x: 92, y: 30, kind: 'opponent', label: 'Keeper' },
+        ],
+        arrows: [{ from: [82, 34], to: [85, 32], label: 'plant and strike', curve: -4 }],
+        circles: [{ x: 92, y: 30, r: 6, label: 'near post' }],
+      },
+      {
+        stage: '03',
+        caption: 'Short follow-through, then two steps into the box for the rebound.',
+        markers: [
+          { x: 88, y: 35, kind: 'player' },
+          { x: 86, y: 31, kind: 'ball' },
+          { x: 94, y: 30, kind: 'opponent', label: 'Keeper' },
+        ],
+        arrows: [{ from: [86, 31], to: [96, 27] }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Leaning back at contact, which lifts the shot over the bar.',
+        'Aiming at the middle of the goal and hitting the goalkeeper\'s legs.',
+        'Taking a big first touch that lets the goalkeeper set his feet.',
+      ],
+      tips: [
+        'Put two cones inside the near post and score only between them.',
+        'Practise the strike without a ball, checking that your follow-through stops at hip height.',
+        'Shoot from the same angle ten times and count how many stay under the bar.',
+      ],
+      beginner:
+        'Start with the ball stationary, eight metres out and wide. Focus on contact above the middle of the ball and a short follow-through. Ignore power until the ball stays down ten times in a row.',
+      advanced:
+        'Take a moving cut-back from a partner and shoot first time, with a goalkeeper starting off his line. Add a rebound rule: any spill must be finished within two touches.',
+      drills: [
+        'Near-post drives from a cut-back: 3 sets of 6 per side.',
+        'First-time shooting from a bouncing ball, alternating feet.',
+        'Follow-in drill: shoot, sprint to the six-yard box, finish the rebound.',
+      ],
+    },
+  },
+  {
+    id: 'sample-sole-roll-touch',
+    title: 'The Sole-Roll First Touch',
+    summary:
+      'Roll the ball across your body with the sole of the foot to kill its pace and set it onto your passing foot in one movement. The touch is a roll, not a stop — the ball is already moving where you want it.',
+    category: 'first-touch',
+    difficulty: 'Beginner',
+    practiceTime: '15 min',
+    sourceType: 'upload',
+    sourceLabel: 'Demo upload · clip 02',
+    createdAt: '2026-11-14T09:15:00.000Z',
+    isDemo: true,
+    cover: '/img/first-touch.jpg',
+    keyPoints: [
+      'Sole on top of the ball, toes up, ankle soft',
+      'Roll across the body, not straight back',
+      'Keep your weight over the ball so it stays within a stride',
+    ],
+    steps: [
+      {
+        title: 'Check your shoulder before the pass arrives',
+        body:
+          'Look over your shoulder while the ball is travelling. The roll only helps if you already know where the space and the nearest defender are. A good first touch with no picture is just a tidy way to lose the ball.',
+        cue: 'Look before the ball arrives.',
+      },
+      {
+        title: 'Present the sole of the foot',
+        body:
+          'Lift the toes and meet the ball with the sole, foot slightly off the ground. The sole is the widest, softest surface you have for killing pace — using the inside of the foot here lets the ball bounce away.',
+        cue: 'Toes up, sole first.',
+      },
+      {
+        title: 'Roll the ball across your body',
+        body:
+          'Let the ball run across the sole as you turn the foot inwards, moving it from your strong side to your weak side. The pace you take out of the pass is controlled by how much of the sole you give the ball.',
+        cue: 'Roll across, not back.',
+      },
+      {
+        title: 'Set the ball onto your passing foot',
+        body:
+          'Finish the roll so the ball sits just outside your other foot, ready to pass or shoot without another touch. The roll and the set should feel like one movement, not two.',
+        cue: 'Ball lands ready to pass.',
+      },
+      {
+        title: 'Head up on the second touch',
+        body:
+          'Your eyes come up as the ball settles. If you are still looking down at the ball after the roll, the touch was too heavy and you are about to be closed down.',
+        cue: 'Eyes up as it settles.',
+      },
+    ],
+    technique: {
+      feet:
+        'Sole of the foot, toes lifted, ankle relaxed but not loose. The roll is a light drag, not a stamp — stamping on the ball kills it dead and leaves you standing over it.',
+      body:
+        'Knees bent and weight over the ball. Stay side-on so your body shields the ball from the defender while you roll it across.',
+      timing:
+        'Meet the ball early, on the front foot, before it reaches your body. A late touch gives the defender time to arrive alongside you.',
+    },
+    matchApplication:
+      'Use it when a firm pass arrives at your feet with a defender closing from behind. The roll takes the pace off the ball and moves it away from the defender\'s tackle in the same movement, giving you a clear pass or shot on your other side.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Check your shoulder as the pass travels, then meet it with the sole of the front foot.',
+        markers: [
+          { x: 38, y: 32, kind: 'player', label: 'You' },
+          { x: 42, y: 34, kind: 'ball' },
+          { x: 50, y: 32, kind: 'opponent', label: 'Defender' },
+        ],
+        arrows: [{ from: [44, 38], to: [42, 34], label: 'pass arrives', dashed: true }],
+      },
+      {
+        stage: '02',
+        caption: 'Roll across the body with the sole, taking the pace out of the pass.',
+        markers: [
+          { x: 38, y: 32, kind: 'player', label: 'You' },
+          { x: 41, y: 33, kind: 'ball' },
+          { x: 50, y: 32, kind: 'opponent' },
+        ],
+        arrows: [{ from: [41, 33], to: [35, 35], label: 'roll across', curve: 5 }],
+      },
+      {
+        stage: '03',
+        caption: 'Finish with the ball outside your other foot, head up, ready to pass or shoot.',
+        markers: [
+          { x: 38, y: 32, kind: 'player', label: 'You' },
+          { x: 34, y: 36, kind: 'ball' },
+        ],
+        arrows: [{ from: [38, 32], to: [30, 40], label: 'set and pass' }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Stamping on the ball so it stops dead under your feet.',
+        'Rolling the ball straight back into the defender\'s path.',
+        'Looking down through the whole touch and missing the press.',
+      ],
+      tips: [
+        'Roll a ball against a wall and practise the touch as it comes back to you.',
+        'Call out what you saw over your shoulder after every touch in a drill.',
+        'Use cones as a target for where the ball should end up after the roll.',
+      ],
+      beginner:
+        'Start with a stationary ball and roll it from foot to foot, feeling the contact. Then take firm passes from a partner and roll them to a target cone two metres away.',
+      advanced:
+        'Add a defender behind you and a partner in front. Receive firm passes and roll away from the press, then pass forward in one movement. Count how many of ten attempts end in a forward pass.',
+      drills: [
+        'Sole rolls against a wall: 3 sets of 20, alternating feet.',
+        'Partner passing with a roll before every return, 60 seconds per set.',
+        'Receive-under-pressure drill with a defender behind and a target ahead.',
+      ],
+    },
+  },
+  {
+    id: 'sample-block-tackle',
+    title: 'The Block Tackle',
+    summary:
+      'Win the ball with the inside of the foot while staying on your feet. A block is not a lunge: close the distance first, plant beside the ball, and take the contact through its middle.',
+    category: 'defending',
+    difficulty: 'Intermediate',
+    practiceTime: '20 min',
+    sourceType: 'tiktok',
+    sourceLabel: 'Demo clip · 0:36',
+    createdAt: '2026-11-12T18:05:00.000Z',
+    isDemo: true,
+    cover: '/img/defending.jpg',
+    keyPoints: [
+      'Close the distance before you commit — tackle from touching distance',
+      'Plant the front foot level with the ball',
+      'Take the ball, not the player, and stay on your feet',
+    ],
+    steps: [
+      {
+        title: 'Approach on a curved run',
+        body:
+          'Run at the attacker on a slight curve so you arrive side-on rather than square. A curved approach lets you show him one way and keeps your body between the ball and the goal.',
+        cue: 'Curve in, side-on.',
+      },
+      {
+        title: 'Stay low and wait for the heavy touch',
+        body:
+          'Keep your knees bent and your feet moving with short steps. Do not dive in on the first touch. Wait for the touch that takes the ball away from his feet — that is the only moment the block is safe.',
+        cue: 'Short steps, wait for the touch.',
+      },
+      {
+        title: 'Plant the front foot beside the ball',
+        body:
+          'Step in so your front foot lands level with the ball, not in front of it. Planting ahead of the ball means your weight is going forward and you cannot change direction if he shifts it.',
+        cue: 'Foot level with the ball.',
+      },
+      {
+        title: 'Block through the middle of the ball',
+        body:
+          'Swing the inside of the foot through the centre of the ball, firm and low. Aim to send it sideways out of play or to a teammate, not straight back to the attacker.',
+        cue: 'Through the middle, firm.',
+      },
+      {
+        title: 'Come away with the ball',
+        body:
+          'The tackle is only finished when you have the ball or it has gone somewhere useful. Follow the contact with a step forward and look for the pass before you celebrate the tackle.',
+        cue: 'Win it, then play it.',
+      },
+    ],
+    technique: {
+      feet:
+        'Inside of the foot, ankle locked, toes up. Contact the middle of the ball so it goes sideways; hitting underneath it pops the ball up and gives the attacker another chance.',
+      body:
+        'Low centre of gravity, chest over the ball, arms out for balance. Stay on your feet — a defender on the floor is out of the next two phases of play.',
+      timing:
+        'Tackle on the attacker\'s touch, never while he is shielding the ball with his body. The ball must be away from his feet for the block to be legal and clean.',
+    },
+    matchApplication:
+      'Use it in wide areas where you can show the attacker down the line, and in the box when a forward takes a heavy touch. It is the safest way to win the ball back without giving away a foul in a dangerous position.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Approach on a curve so you arrive side-on, showing the attacker one way.',
+        markers: [
+          { x: 40, y: 32, kind: 'player', label: 'You' },
+          { x: 50, y: 32, kind: 'opponent', label: 'Attacker' },
+          { x: 48, y: 33, kind: 'ball' },
+        ],
+        arrows: [{ from: [40, 32], to: [45, 29], label: 'curved approach', curve: -6 }],
+      },
+      {
+        stage: '02',
+        caption: 'Stay low on short steps and wait for the touch that takes the ball away from him.',
+        markers: [
+          { x: 45, y: 33, kind: 'player', label: 'You' },
+          { x: 50, y: 32, kind: 'opponent' },
+          { x: 49, y: 32, kind: 'ball' },
+        ],
+        arrows: [{ from: [50, 33], to: [52, 36], label: 'heavy touch', dashed: true }],
+      },
+      {
+        stage: '03',
+        caption: 'Plant beside the ball and block through its middle, then step away with it.',
+        markers: [
+          { x: 49, y: 32, kind: 'player', label: 'You' },
+          { x: 53, y: 30, kind: 'opponent' },
+          { x: 51, y: 34, kind: 'ball' },
+        ],
+        arrows: [{ from: [49, 32], to: [52, 34], label: 'block through the ball' }],
+        circles: [{ x: 54, y: 36, r: 5, label: 'win it' }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Diving in early and getting beaten by the first touch.',
+        'Planting the front foot ahead of the ball and losing balance.',
+        'Tackling through the player instead of the ball, giving away a foul.',
+      ],
+      tips: [
+        'Practise the approach at walking pace and check you arrive side-on.',
+        'Have a partner take heavy touches on purpose and block the ball, not the man.',
+        'Count how often you stay on your feet after the tackle — aim for every time.',
+      ],
+      beginner:
+        'Work unopposed on the plant and the contact: a partner rolls the ball past you and you block it with the inside of the foot, staying low. Ten reps per foot.',
+      advanced:
+        'Defend 1v1 in a 12×18 m area with a rule that a tackle won must be followed by a completed pass within two seconds, or the ball goes back to the attacker.',
+      drills: [
+        'Block-tackle technique with a rolling ball: 3 sets of 10 per foot.',
+        '1v1 defending in a channel, attacker starting with his back to goal.',
+        'Tackle-to-pass: win the ball, then complete a pass to a target player.',
+      ],
+    },
+  },
+  {
+    id: 'sample-low-block-width',
+    title: 'Beating a Low Block With Width',
+    summary:
+      'A compact block defends the centre, so stretch it before you try to pass through it. Hold both touchlines, switch the ball in two touches, and attack the far-side gap as the block slides.',
+    category: 'tactical',
+    difficulty: 'Advanced',
+    practiceTime: '25 min',
+    sourceType: 'youtube',
+    sourceLabel: 'Demo tutorial · 0:51',
+    createdAt: '2026-11-10T13:30:00.000Z',
+    isDemo: true,
+    cover: '/img/tactical.jpg',
+    keyPoints: [
+      'Occupy both touchlines before you switch the ball',
+      'Two touches maximum on the switch — the gap closes while you hold it',
+      'Attack the far post the moment the block slides across',
+    ],
+    steps: [
+      {
+        title: 'Pin the block with wide players',
+        body:
+          'Keep a player on each touchline, as wide as the pitch allows. A block only stays compact if it does not have to defend the full width — give it that problem before you try anything through the middle.',
+        cue: 'Both touchlines occupied.',
+      },
+      {
+        title: 'Recycle through the pivot',
+        body:
+          'Play back into the holding midfielder to change the angle. The pivot\'s first touch should face the far side before the ball arrives, so the switch is available immediately.',
+        cue: 'Pivot opens before the pass.',
+      },
+      {
+        title: 'Switch in two touches',
+        body:
+          'Receive and play the switch in two touches. Every extra touch lets the block slide another two metres, and the gap you are aiming at disappears before the ball gets there.',
+        cue: 'Two touches, no more.',
+      },
+      {
+        title: 'Attack the sliding gap',
+        body:
+          'The far-side full-back should attack the space the block has just left, not the space it is moving into. Arrive as the ball arrives, not after it.',
+        cue: 'Attack where they were.',
+      },
+      {
+        title: 'Crash the far post',
+        body:
+          'Two runners attack the far post and the edge of the box as the cross comes in. A low block that has been stretched will always leave one of those two zones open.',
+        cue: 'Two runners, far post.',
+      },
+    ],
+    technique: {
+      feet:
+        'The switch is a driven pass with the laces or a firm side-foot, flat and fast. A lofted switch gives the block time to reorganise and the defenders time to see the ball.',
+      body:
+        'Open the body before the pass so the switch is one motion. Receiving square means an extra touch and a slower ball.',
+      timing:
+        'Switch as the block is still moving towards the ball side. If you wait until it is set, you are passing into a shape that is already balanced.',
+    },
+    matchApplication:
+      'Use it against any team that defends deep and narrow — a back five, a low 4-4-2, or a team protecting a lead. The width is not the goal; it is the tool that pulls the block apart so a cut-back or a far-post runner can finish the move.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Hold both touchlines so the block has to defend the full width of the pitch.',
+        markers: [
+          { x: 26, y: 14, kind: 'player', label: 'Left' },
+          { x: 26, y: 50, kind: 'player', label: 'Right' },
+          { x: 50, y: 32, kind: 'ball' },
+          { x: 60, y: 26, kind: 'opponent' },
+          { x: 60, y: 32, kind: 'opponent' },
+          { x: 60, y: 38, kind: 'opponent' },
+        ],
+        arrows: [],
+        circles: [{ x: 61, y: 32, r: 8, label: 'compact block' }],
+      },
+      {
+        stage: '02',
+        caption: 'Switch in two touches. Every extra touch lets the block slide across.',
+        markers: [
+          { x: 44, y: 26, kind: 'player', label: 'Pivot' },
+          { x: 44, y: 26, kind: 'ball' },
+          { x: 26, y: 50, kind: 'player', label: 'Right' },
+          { x: 66, y: 30, kind: 'opponent' },
+        ],
+        arrows: [{ from: [44, 26], to: [26, 50], label: 'switch', curve: 8 }],
+      },
+      {
+        stage: '03',
+        caption: 'Attack the far-side gap as the block slides, with two runners arriving at the far post.',
+        markers: [
+          { x: 70, y: 50, kind: 'player', label: 'Right' },
+          { x: 70, y: 50, kind: 'ball' },
+          { x: 68, y: 30, kind: 'opponent' },
+          { x: 68, y: 36, kind: 'opponent' },
+        ],
+        arrows: [{ from: [72, 48], to: [88, 40], label: 'attack the gap', curve: -4 }],
+        circles: [{ x: 88, y: 40, r: 8, label: 'far-side gap' }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Switching with a lofted pass that gives the block time to slide.',
+        'Standing still on the far side until the ball is played.',
+        'Trying to pass through the middle of a compact block instead of around it.',
+      ],
+      tips: [
+        'Set up a grid the full width of the pitch and count how often both touchlines are occupied.',
+        'Time the switch with a stopwatch — anything over two touches is too slow.',
+        'Reward far-post runners in training so the habit carries into matches.',
+      ],
+      beginner:
+        'Start with no defenders: pass around a rectangle, switching every three passes, and make sure the far-side player is always wide and ready.',
+      advanced:
+        'Play 8v6 with a compact block in a 40×30 m area. The attacking team scores double for a goal that comes from a switch and a far-post finish.',
+      drills: [
+        'Switch-and-attack: 4 sets of 2 minutes, with a target zone on the far side.',
+        '8v6 low-block game with a two-touch limit on the switch.',
+        'Far-post crossing drill with two runners arriving at different heights.',
+      ],
+    },
+  },
+  {
+    id: 'sample-blindside-run',
+    title: 'The Blind-Side Run',
+    summary:
+      'Start behind the defender\'s shoulder, where he cannot watch you and the ball at the same time. Time the run so you arrive as the pass is struck, not before it.',
+    category: 'positioning',
+    difficulty: 'Intermediate',
+    practiceTime: '20 min',
+    sourceType: 'instagram',
+    sourceLabel: 'Demo reel · 0:33',
+    createdAt: '2026-11-06T10:50:00.000Z',
+    isDemo: true,
+    cover: '/img/positioning.jpg',
+    keyPoints: [
+      'Stand in his blind spot, not in front of him',
+      'Stay still until the passer looks up',
+      'Arrive as the ball is struck, not after it',
+    ],
+    steps: [
+      {
+        title: 'Take up a position behind the defender',
+        body:
+          'Stand on the side of the defender he cannot see without turning his head — usually behind his back shoulder. From there he has to choose between watching you and watching the ball.',
+        cue: 'Behind his back shoulder.',
+      },
+      {
+        title: 'Stay still until the passer looks up',
+        body:
+          'Moving early tells the defender where you are going and gives him time to drop off. Hold your position until the ball carrier\'s head comes round, then go.',
+        cue: 'Hold, then go.',
+      },
+      {
+        title: 'Go as the passer\'s head comes round',
+        body:
+          'Start the run on the passer\'s look, not on the pass. By the time the ball is struck you should already be level with the defender, so the pass is played into space rather than at your feet.',
+        cue: 'Go on the look.',
+      },
+      {
+        title: 'Curve the run across his back',
+        body:
+          'Run a shallow curve across the defender\'s back rather than a straight line. The curve keeps you out of his eyeline for longer and lets you meet the ball on the move instead of standing to receive it.',
+        cue: 'Curve, do not sprint straight.',
+      },
+      {
+        title: 'Arrive in the space, not on his toes',
+        body:
+          'Aim for the space a metre beyond the defender, so your first touch takes you away from him. Arriving right on his toes means the pass has to beat him twice.',
+        cue: 'A metre beyond him.',
+      },
+    ],
+    technique: {
+      feet:
+        'Stay on your toes before you go, with short adjusting steps so the first step of the run is explosive. Flat feet cost you the half-second that the run is built on.',
+      body:
+        'Keep your body open to the pitch so you can see the ball and the space. Turning your back to the ball to hide makes it harder to react when the pass comes.',
+      timing:
+        'The run starts when the passer looks up and peaks as the ball is struck. Too early and the defender drops off; too late and you arrive after the pass.',
+    },
+    matchApplication:
+      'Use it against a defender who ball-watches, and in the final third against a back line that steps up together. The blind-side run is how you get in behind without asking for a pass that has to beat a defender in the air.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Stand behind the defender\'s back shoulder, where he cannot see you and the ball at once.',
+        markers: [
+          { x: 40, y: 32, kind: 'player', label: 'Passer' },
+          { x: 43, y: 33, kind: 'ball' },
+          { x: 56, y: 28, kind: 'opponent', label: 'Defender' },
+          { x: 58, y: 20, kind: 'player', label: 'You' },
+        ],
+        arrows: [],
+        circles: [{ x: 56, y: 24, r: 6, label: 'blind side' }],
+      },
+      {
+        stage: '02',
+        caption: 'Hold your position until the passer looks up, then start the run.',
+        markers: [
+          { x: 42, y: 32, kind: 'player', label: 'Passer' },
+          { x: 46, y: 32, kind: 'ball' },
+          { x: 60, y: 22, kind: 'player', label: 'You' },
+          { x: 56, y: 28, kind: 'opponent' },
+        ],
+        arrows: [{ from: [60, 22], to: [70, 34], label: 'go on the look', dashed: true }],
+      },
+      {
+        stage: '03',
+        caption: 'Arrive in the space a metre beyond him as the ball is struck, not on his toes.',
+        markers: [
+          { x: 74, y: 30, kind: 'ball' },
+          { x: 68, y: 24, kind: 'opponent' },
+        ],
+        arrows: [{ from: [74, 30], to: [82, 31], label: 'arrive in stride' }],
+        circles: [{ x: 88, y: 33, r: 6, label: 'space' }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Moving before the passer looks up, which lets the defender drop off.',
+        'Running in a straight line across the defender\'s eyeline.',
+        'Arriving right on the defender\'s toes so the pass has to be perfect.',
+      ],
+      tips: [
+        'Practise starting on a partner\'s head movement, not on his pass.',
+        'Film the run from the defender\'s side and check you are out of his eyeline.',
+        'Mark a target zone a metre beyond the defender and require the first touch to land in it.',
+      ],
+      beginner:
+        'Walk through the run with no defender and a partner holding the ball. Start on his look, curve behind an imaginary line, and receive in the target zone.',
+      advanced:
+        'Add a live defender and a goalkeeper. The pass may only be played if you are in the blind spot when the passer looks up. Score only goals from the blind-side run.',
+      drills: [
+        'Look-and-go: 10 runs per side off a partner\'s head movement.',
+        '2v1 with a defender who may only watch the ball.',
+        'Blind-side run and finish from a wide pass.',
+      ],
+    },
+  },
+  {
+    id: 'sample-deceleration-turn',
+    title: 'Decelerating Into the Turn',
+    summary:
+      'The quickest way to change direction is to slow down on purpose. Shorten the last two steps, drop the hips and brake with the outside foot so you turn instead of skidding wide.',
+    category: 'speed',
+    difficulty: 'Advanced',
+    practiceTime: '20 min',
+    sourceType: 'upload',
+    sourceLabel: 'Demo upload · clip 04',
+    createdAt: '2026-11-03T07:35:00.000Z',
+    isDemo: true,
+    cover: '/img/speed.jpg',
+    keyPoints: [
+      'Shorten the last two steps before the turn',
+      'Drop the hips before you plant the foot',
+      'Brake with the outside foot, turn off the inside',
+    ],
+    steps: [
+      {
+        title: 'Approach at full speed',
+        body:
+          'Run at the turn at match pace — a slow approach teaches nothing. The whole skill is managing the speed you actually arrive with, not a speed you have already given up.',
+        cue: 'Arrive at full pace.',
+      },
+      {
+        title: 'Shorten the last two steps',
+        body:
+          'Take two quick, short steps just before the turn. Long strides put your weight ahead of your feet and make the turn a skid. Short steps bring your body back over your base so you can push off.',
+        cue: 'Two short steps.',
+      },
+      {
+        title: 'Drop the hips and plant wide',
+        body:
+          'Lower your centre of gravity and plant the outside foot outside your line, about a foot\'s width wider than normal. That wide plant is the brake, and it is also the angle you will push off from.',
+        cue: 'Hips down, foot wide.',
+      },
+      {
+        title: 'Turn across the planted foot',
+        body:
+          'Rotate your hips and shoulders over the planted foot and let the inside leg swing through. Turning the upper body first is what lets the legs follow — leading with the feet makes the turn slow and wide.',
+        cue: 'Shoulders turn first.',
+      },
+      {
+        title: 'Re-accelerate in two steps',
+        body:
+          'The turn is only finished when you are moving again. Push hard out of the planted foot and take two explosive steps on the new line before you look up.',
+        cue: 'Two steps out of the turn.',
+      },
+    ],
+    technique: {
+      feet:
+        'Land the braking foot flat and slightly ahead of your hips, then push through the whole foot. Staying on the toes through the brake makes you skid; staying on the heel makes you fall backwards.',
+      body:
+        'Hips low, chest up, arms close to the body so they do not swing you off balance. A tall turn is a slow turn.',
+      timing:
+        'Begin braking one step earlier than feels natural. Players who turn late arrive wide and lose the space they were trying to attack.',
+    },
+    matchApplication:
+      'Use it when you are running onto a through ball and the goalkeeper is coming out, or when you are chasing a ball towards the byline and need to cut back. The skill decides whether you get a shot away or run the ball out of play.',
+    diagrams: [
+      {
+        stage: '01',
+        caption: 'Approach the turn at full pace — the run starts before the skill, not at it.',
+        markers: [
+          { x: 30, y: 32, kind: 'player', label: 'You' },
+          { x: 52, y: 32, kind: 'cone' },
+        ],
+        arrows: [{ from: [30, 32], to: [50, 32], label: 'full speed' }],
+      },
+      {
+        stage: '02',
+        caption: 'Two short steps, hips down, braking foot planted wide of your line.',
+        markers: [
+          { x: 46, y: 33, kind: 'player', label: 'You' },
+          { x: 56, y: 32, kind: 'cone' },
+        ],
+        arrows: [{ from: [48, 37], to: [54, 37], label: 'short steps' }],
+      },
+      {
+        stage: '03',
+        caption: 'Turn across the planted foot, then push out with two explosive steps on the new line.',
+        markers: [
+          { x: 56, y: 34, kind: 'player', label: 'You' },
+          { x: 52, y: 30, kind: 'cone' },
+        ],
+        arrows: [{ from: [56, 34], to: [66, 41], label: 'turn and go', curve: 4 }],
+      },
+    ],
+    coaching: {
+      mistakes: [
+        'Arriving on long strides and skidding past the turn.',
+        'Turning with the feet while the shoulders stay square.',
+        'Stopping completely at the turn and losing all the momentum.',
+      ],
+      tips: [
+        'Mark a turn zone with cones and check you plant inside it, not wide of it.',
+        'Use a video side-on to check the hips drop before the plant.',
+        'Time a 10 m sprint with a 180° turn monthly and track the change.',
+      ],
+      beginner:
+        'Walk through the brake and the turn, then build to a jog. Keep the cone wide and the turn slow until the foot placement is consistent.',
+      advanced:
+        'Add a ball and a defender chasing. Your target is to turn, take one touch out of your feet, and get a shot away inside three seconds.',
+      drills: [
+        'Cone turns at 70% pace: 4 sets of 6 per side.',
+        '10 m sprint into a 180° turn: 6 reps with full recovery.',
+        'Chase-and-cut: turn under pressure from a trailing defender.',
+      ],
+    },
+  },
 ];

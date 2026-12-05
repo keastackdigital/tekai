@@ -4,7 +4,7 @@ import { categories, categoryById } from '../data/categories';
 import { VideoImport } from '../components/VideoImport';
 import { LessonCard, LessonMiniRow } from '../components/LessonCard';
 import { EmptyState } from '../components/EmptyState';
-import { ArrowRight, BookmarkIcon, BallIcon, SparkIcon, TargetIcon, ZapIcon } from '../components/Icons';
+import { ArrowRight, BookmarkIcon, SparkIcon } from '../components/Icons';
 
 function startOfWeek() {
   const d = new Date();
@@ -42,14 +42,15 @@ export function Dashboard() {
     <main className="page">
       <div className="row-between" style={{ marginBottom: 20, flexWrap: 'wrap' }}>
         <div>
-          <span className="eyebrow">
-            {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
-          </span>
-          <h1 className="h2" style={{ marginTop: 6 }}>
-            Welcome back, {firstName}.
-          </h1>
+          <h1 className="h2">Welcome back, {firstName}.</h1>
           <p className="lede" style={{ marginTop: 6 }}>
-            You are {state.preferences.weeklyTarget - thisWeek > 0 ? `${state.preferences.weeklyTarget - thisWeek} lesson${state.preferences.weeklyTarget - thisWeek === 1 ? '' : 's'}` : 'on track'} from this week’s target.
+            {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} · You are{' '}
+            {state.preferences.weeklyTarget - thisWeek > 0
+              ? `${state.preferences.weeklyTarget - thisWeek} lesson${
+                  state.preferences.weeklyTarget - thisWeek === 1 ? '' : 's'
+                }`
+              : 'on track'}{' '}
+            from this week’s target.
           </p>
         </div>
         <Link to="/library" className="btn btn-ghost btn-sm">
@@ -165,7 +166,7 @@ export function Dashboard() {
             </div>
           </div>
 
-          <div className="card" style={{ background: 'linear-gradient(160deg, var(--accent-soft), var(--surface) 60%)' }}>
+          <div className="card">
             <span className="mono accent-text">Player profile</span>
             <h3 className="h3" style={{ fontSize: 16, marginTop: 8 }}>
               {state.profile.goal || 'Set your development goal'}
@@ -188,30 +189,16 @@ export function Dashboard() {
           </Link>
         </div>
         <div className="grid grid-4">
-          {suggested.map((category, i) => (
-            <Link key={category.id} to={`/explore/${category.id}`} className="category-card" style={{ minHeight: 168 }}>
+          {suggested.map((category) => (
+            <Link key={category.id} to={`/explore/${category.id}`} className="category-card" style={{ minHeight: 150 }}>
               <img src={category.cover} alt="" loading="lazy" />
-              <span className="cat-index">0{i + 1}</span>
               <h3 style={{ fontSize: 15 }}>{category.name}</h3>
-              <span className="cat-foot">
-                {category.lessonCount} lessons <ArrowRight size={12} />
-              </span>
+              <span className="cat-foot">{category.lessonCount} lessons</span>
             </Link>
           ))}
         </div>
       </section>
 
-      <div className="row" style={{ gap: 18, marginTop: 34, flexWrap: 'wrap', color: 'var(--muted)' }}>
-        <span className="trust tiny">
-          <BallIcon size={14} /> Coaching content reviewed for clarity
-        </span>
-        <span className="trust tiny">
-          <TargetIcon size={14} /> Built for individual players
-        </span>
-        <span className="trust tiny">
-          <ZapIcon size={14} /> Demo engine active
-        </span>
-      </div>
     </main>
   );
 }

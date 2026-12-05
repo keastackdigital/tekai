@@ -3,7 +3,7 @@ import type { Lesson, SavedEntry } from '../types';
 import { categoryById } from '../data/categories';
 import { formatDate } from '../lib/utils';
 import { useApp } from '../lib/state';
-import { BookmarkIcon, ChevronRight, ClockIcon, HeartIcon, PlayIcon, TrashIcon } from './Icons';
+import { ChevronRight, ClockIcon, HeartIcon, TrashIcon } from './Icons';
 
 interface Props {
   lesson: Lesson;
@@ -22,10 +22,6 @@ export function LessonCard({ lesson, entry, onRemove }: Props) {
     <article className="lesson-card">
       <div className="lesson-thumb">
         <img src={lesson.cover ?? category?.cover ?? '/img/tactical.jpg'} alt="" loading="lazy" />
-        <div className="thumb-top">
-          <span className="badge badge-accent">{category?.short ?? lesson.category}</span>
-          {lesson.isDemo && <span className="badge badge-demo">Demo</span>}
-        </div>
         <div className="card-actions">
           <button
             className={`icon-btn${favourite ? ' is-on' : ''}`}
@@ -41,12 +37,6 @@ export function LessonCard({ lesson, entry, onRemove }: Props) {
             </button>
           )}
         </div>
-        <div className="thumb-bottom">
-          <span>{category?.name}</span>
-          <span className="thumb-play">
-            <PlayIcon size={13} />
-          </span>
-        </div>
       </div>
 
       <div className="lesson-body">
@@ -55,12 +45,13 @@ export function LessonCard({ lesson, entry, onRemove }: Props) {
         </h3>
         <p className="lesson-summary">{lesson.summary}</p>
         <div className="lesson-foot">
-          <span className={`badge badge-${lesson.difficulty.toLowerCase()}`}>{lesson.difficulty}</span>
-          <span className="row" style={{ gap: 5 }}>
+          <span>{category?.short ?? lesson.category}</span>
+          <span className="sep">·</span>
+          <span>{lesson.difficulty}</span>
+          <span className="sep">·</span>
+          <span className="row" style={{ gap: 4 }}>
             <ClockIcon size={12} /> {lesson.practiceTime}
           </span>
-          <span style={{ marginLeft: 'auto' }}>{formatDate(lesson.createdAt)}</span>
-          {entry && !saved && <BookmarkIcon size={12} />}
         </div>
       </div>
     </article>

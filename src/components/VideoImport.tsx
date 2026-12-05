@@ -22,14 +22,11 @@ export function VideoImport() {
   return (
     <section className="import-hero" aria-labelledby="import-heading">
       <div className="import-hero-inner">
-        <span className="eyebrow" style={{ color: 'var(--accent)' }}>
-          Video → Lesson
-        </span>
-        <h1 id="import-heading">
-          Turn what you watch into <em>what you learn.</em>
-        </h1>
+        <h2 id="import-heading" className="h1">
+          Analyse a video
+        </h2>
         <p className="lede">
-          Share a football video. Let TekAI break it down. Take your game further.
+          Paste a link to a football clip and TekAI writes it up as a lesson you can train from.
         </p>
 
         <form className="import-form" onSubmit={submit} noValidate>
